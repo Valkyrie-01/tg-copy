@@ -1,21 +1,38 @@
 <!DOCTYPE html>
-<html lang="ru"><head><meta charset="utf-8">
-<title>Видео от Аффроры, макет</title>
-<meta name="claude:search" content="Макет новогоднего гайда для менеджеров по Telegram-боту. Помощница Аффрора снимает домашнее видео, пока готовится к празднику: девять подарков, в каждом умение бота. Выцветшие бумажные открытки с наложенным видоискателем камеры, печатающиеся реплики в баблах, вопрос, хорошо ли ты себя вёл, гирлянда-навигация и шпаргалка команд.">
+<html lang="ru" data-v="letter"><head><meta charset="utf-8">
+<title>С наступающим от Аффроры</title>
+<meta name="claude:search" content="Новогодний гайд по Telegram-боту для менеджеров. Помощница Аффрора, эльф в красном колпаке, дарит девять пронумерованных подарков, в каждом умение бота с примером и командой. Иллюстрации в духе старых открыток, дорожка подарков по порядку, реплики в баблах, шпаргалка команд. Есть переключатель фона и набора текстов.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <script id="tgjs" async src="https://telegram.org/js/telegram-web-app.js"></script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&family=Oswald:wght@500&family=Pacifico&family=Tiny5&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500;700&family=Golos+Text:wght@400;500;700;800&family=Tiny5&family=Yeseva+One&display=swap">
 <style>
-:root{color-scheme:light;--n:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .34 0 0 0 0 .2 0 0 0 .55 -.2'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E");--paper:#eadfc6;--sheet:#f5ecd7;--ink:#40302a;--soft:#6b564a;--cherry:#97382f;--pine:#46614f;--night:#465779;--gold:#b98a3a;--line:#c9b68f}
+:root{color-scheme:light;--gold:#c79238;--hl:1.2;--hs:.94;--ss:.9;--sw:400;--tw:10.4cqw;--hf:"Yeseva One",Georgia,serif;--sf:"Yeseva One",Georgia,serif;--bf:Alegreya,Georgia,serif}
+/* 1. Письмо */
+:root[data-v=letter]{--bg:url(bg/desk.webp);--base:#4a3226;--sheet:#f4ead2;--ink:#33302f;--soft:#6a5d4e;--acc:#8f2f2b;--say:#27407a;--line:#b9a67f;--chip:#fbf5e4;--chat:#e6d8b6;--mb:#fffaf0;--me:#e7c9bd;--kb:#d3c193;--nav:#e9dcbd;--bub:#fbf5e4;}
+/* 2. Обои */
+:root[data-v=wall]{--bg:url(bg/wallpaper.webp);--base:#c4a298;--sheet:#fbf3e4;--ink:#43302c;--soft:#735a52;--acc:#a13a44;--say:#4c5b3c;--line:#d5b9a5;--chip:#fffaf0;--chat:#efdccb;--mb:#fffaf2;--me:#efc5c2;--kb:#dcc0ab;--nav:#f3e3d1;--bub:#fffaf0;}
+/* 3. Свитер */
+:root[data-v=knit]{--bg:url(bg/knit.webp);--base:#8a2a2c;--sheet:#f6ead3;--ink:#3b2a24;--soft:#6d5547;--acc:#1f5a45;--say:#9c2730;--line:#c8ab84;--chip:#fff8ea;--chat:#e6d3b1;--mb:#fffaf0;--me:#f0c3b4;--kb:#d4bb91;--nav:#f0e0c2;--bub:#fff8ea;}
+/* 4. Ночь */
+:root[data-v=night]{color-scheme:dark;--bg:url(bg/night.webp);--base:#1f2d57;--sheet:#18224ae0;--ink:#f7ecd6;--soft:#c9c3d4;--acc:#ffd27a;--say:#ffe9c9;--line:#ffffff33;--chip:#ffffff17;--chat:#0c132fbb;--mb:#f9efdc;--me:#f3bfc6;--kb:#ffffff2b;--nav:#141d42;--bub:#8f2a36;}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:76px;scroll-behavior:smooth;background:var(--paper)}
-body{margin:0;color:var(--ink);font:16px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip;background:radial-gradient(60vw 420px at 92% 300px,#d9c69a66,#0000),radial-gradient(50vw 500px at 4% 1500px,#d3bd8f55,#0000),var(--n),var(--paper)}
-h1,h2,p{margin:0}h1,h2{font-family:Pacifico,"Golos Text",cursive;font-weight:400;line-height:1.25}
-h2{font-size:clamp(29px,4.4vw,44px);color:var(--cherry);text-shadow:1.5px 1.5px 0 #e0b78a}
+html{scroll-padding-top:78px;scroll-behavior:smooth;background:var(--base)}
+body{margin:0;color:var(--ink);font:18px/1.5 var(--bf);overflow-x:clip}
+.bg{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-1;background:var(--bg) center/cover}
+[data-v=night] .bg{background-position:center bottom}
+h1,h2,p{margin:0}h1,h2{font-family:var(--hf);font-weight:var(--hw,400);line-height:var(--hl)}
+h2{font-size:calc(clamp(29px,4.2vw,42px)*var(--hs));color:var(--acc);text-wrap:balance}
 img{max-width:100%;height:auto;display:block}button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--night);outline-offset:3px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 .w{max-width:1120px;margin:auto;padding-inline:clamp(16px,4vw,40px)}
+.sheet{background:var(--sheet);max-width:1160px;margin:0 auto;padding-block:clamp(26px,3.6vw,46px);border-radius:6px;box-shadow:0 2px 4px #0003,0 14px 30px #0000003d;position:relative}
+[data-v=letter] .sheet{border-radius:3px 5px 4px 6px;background:linear-gradient(90deg,#0000 0 7px,#0000 0),linear-gradient(115deg,#fff6,#0000 30%),var(--sheet)}
+[data-v=letter] .sheet::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:repeating-linear-gradient(115deg,#a8443c 0 16px,var(--sheet) 16px 28px,#47618f 28px 44px,var(--sheet) 44px 56px);opacity:.75;border-radius:inherit}
+[data-v=wall] .sheet{border-radius:14px;outline:2px solid #a13a4433;outline-offset:-10px}
+[data-v=knit] .sheet{border-radius:22px}
+[data-v=knit] .sheet::before{content:"";position:absolute;inset:8px;border:2.5px dashed #1f5a4577;border-radius:16px;pointer-events:none}
+[data-v=night] .sheet{border-radius:18px;box-shadow:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 /* открытка с кадром и наложением камеры */
@@ -43,85 +60,102 @@ img{max-width:100%;height:auto;display:block}button{font:inherit;color:inherit;c
 .meta{display:flex;flex-wrap:wrap;gap:2px 14px;padding:8px 4px 0;font:16px/1.3 Tiny5,ui-monospace,monospace;color:var(--soft)}
 
 /* бабл: печать с шумом из диалога Марии (Cake is a Lie), здесь чернилами по бумаге */
-.bub{position:relative;background:#fbf4e2;border:2.5px solid var(--ink);border-radius:26px 22px 28px 20px/22px 28px 20px 26px;padding:16px 22px 18px;font:500 clamp(20px,2vw,24px)/1.36 Oswald,sans-serif;letter-spacing:.01em;color:var(--cherry);box-shadow:3px 4px 0 #8a6a3c40}
+.bub{position:relative;background:var(--bub);border:2.5px solid var(--bb,var(--ink));border-radius:26px 22px 28px 20px/22px 28px 20px 26px;padding:15px 22px 17px;font:var(--sw) calc(clamp(21px,2.1vw,25px)*var(--ss))/1.3 var(--sf);color:var(--say);cursor:pointer}
+[data-v=night]{--bb:#f7ecd6}
 .bub::before,.bub::after{content:"";position:absolute;clip-path:polygon(0 100%,100% 100%,18% 0)}
-.bub::before{width:34px;height:30px;top:-29px;left:var(--x,56px);background:var(--ink)}
-.bub::after{width:26px;height:25px;top:-21px;left:calc(var(--x,56px) + 3.5px);background:#fbf4e2}
+.bub::before{width:34px;height:30px;top:-29px;left:var(--x,56px);background:var(--bb,var(--ink))}
+.bub::after{width:26px;height:25px;top:-21px;left:calc(var(--x,56px) + 3.5px);background:var(--bub)}
 .bub .wd{white-space:nowrap}.bub i{font-style:normal;position:relative}
 .bub i.off{opacity:0}.bub i.scr{-webkit-text-fill-color:#0000}
-.bub i.scr::after{content:attr(data-s);position:absolute;inset:0;text-align:center;clip-path:inset(0);-webkit-text-fill-color:var(--night)}
-.bub i.hit{animation:hit .22s ease-out both}@keyframes hit{from{color:#1c0d08;text-shadow:0 0 3px #97382fb0}}
+.bub i.scr::after{content:attr(data-s);position:absolute;inset:0;text-align:center;clip-path:inset(0);-webkit-text-fill-color:var(--acc)}
+.bub i.hit{animation:hit .22s ease-out both}@keyframes hit{from{color:var(--acc)}}
 .dot{display:inline-block;width:.42em;height:.42em;border-radius:50%;margin-left:.5em;background:#d8453a;animation:rec 1s steps(2,jump-none) infinite}.bub.fin .dot{display:none}
 
-.btn{min-height:50px;display:inline-flex;align-items:center;justify-content:center;padding:10px 22px;border-radius:10px 13px 9px 14px;font-weight:700;text-decoration:none;border:2px solid var(--cherry);background:var(--cherry);color:#fff5e0}
-.btn.b{background:none;color:var(--cherry)}.btn[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:#fff5e0}
+.btn{min-height:50px;display:inline-flex;align-items:center;justify-content:center;padding:10px 22px;border-radius:10px 13px 9px 14px;font-weight:700;text-decoration:none;border:2px solid var(--bt,var(--acc));background:var(--bt,var(--acc));color:var(--btx,#fff8ea)}
+[data-v=night]{--btx:#2a1c08}
+.btn.b{background:none;color:var(--acc)}.btn[aria-pressed=true]{background:#46614f;border-color:#46614f;color:#fff8ea}
+.onward{margin-top:26px;gap:10px;text-align:left}
 .go{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 
-.cover .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(14px,3vw,40px) 44px}
+.cover .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(16px,3vw,40px)}.cover{padding:clamp(8px,2vw,24px) clamp(8px,2vw,20px)}
 .cover .photo{transform:rotate(-1.3deg)}
-.cover h1{position:absolute;z-index:1;inset:calc(8% + 2.4em*.4) 4% auto;text-align:center;font-size:11.4cqw;color:#f7e9cb;text-shadow:0 .03em 0 #97382f,0 .07em .14em #0009;transform:rotate(-2deg)}
+.cover h1{position:absolute;z-index:1;inset:calc(8% + 2.4em*.4) 4% auto;text-align:center;font-size:var(--tw);color:#f7e9cb;text-shadow:0 .03em 0 #97382f,0 .07em .14em #0009;transform:rotate(-2deg)}
 .lead{margin-top:20px;font-size:17px;max-width:34em}
 
-nav{position:sticky;top:0;z-index:6;background:var(--n),#e2d3b0;border-block:2px solid var(--line);box-shadow:0 3px 8px #5a402022}
+nav{position:sticky;top:0;z-index:6;background:var(--nav);border-block:1px solid var(--line);box-shadow:0 3px 10px #0003}
 nav .w{display:flex;align-items:center;gap:12px;height:62px}
 .wire{flex:1;display:flex;justify-content:space-between;position:relative;max-width:620px}
-.wire::before{content:"";position:absolute;left:0;right:0;top:11px;border-top:2px solid var(--pine)}
+.wire::before{content:"";position:absolute;left:0;right:0;top:11px;border-top:2px solid #4d7a61}
 .wire a{position:relative;flex:1;height:48px;display:grid;place-items:center;text-decoration:none;font-size:13px;font-weight:700;color:var(--soft)}
 .wire a::before{content:"";position:absolute;top:7px;width:8px;height:8px;background:var(--gold);border-radius:2px}
 .wire b{width:26px;height:30px;margin-top:14px;display:grid;place-items:center;border-radius:50%/40% 40% 60% 60%;background:#f5ecd7;border:1.5px solid #b7a277;transition:background-color .3s}
 .wire a.lit b{background:var(--c);border-color:#6b564a;color:#2d1c14}
 .wire a[aria-current] b{outline:2.5px solid var(--ink);outline-offset:2px}
 .when{flex:none;margin-left:auto;font:19px/1 Tiny5,ui-monospace,monospace;color:var(--ink)}
-.when::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:#d8453a;margin-right:.4em}
+.when{display:flex;align-items:center;gap:7px;font:700 16px/1 "Golos Text",sans-serif!important;text-transform:none!important;font-variant-numeric:tabular-nums}.when::before{content:"";width:16px;height:13px;background:linear-gradient(90deg,#0000 6px,var(--gold) 6px 10px,#0000 10px),linear-gradient(#0000 4px,#0004 4px 5px,#0000 5px),#a0453d;border-radius:2px}
 
 .ask{padding-block:40px 8px;text-align:center}.ask .bub{max-width:640px;margin:26px auto 0;text-align:left}.ask .bub::before,.ask .bub::after{display:none}.ask .go{justify-content:center}
 #ans{min-height:1px}
 .tree{padding-block:34px 60px}
-.box{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:46px 20px;margin-top:56px}
-.box a{position:relative;min-height:104px;display:flex;align-items:flex-end;padding:14px 16px;text-decoration:none;font-weight:700;font-size:17px;line-height:1.25;color:#fff8e6;background:linear-gradient(90deg,#0000 76%,var(--r) 76% 86%,#0000 86%),var(--p),var(--b);border-radius:3px;transition:transform .2s;box-shadow:0 8px 12px #5a40202e}
+.order{margin-top:8px;max-width:38em}
+.box{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:64px clamp(34px,5vw,64px);margin:64px 12px 12px}
+.box>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke-width:9;stroke-linecap:round;stroke:var(--acc);opacity:.55;right:auto;top:0;z-index:0}
+.box>svg path+path{stroke:#fff5;stroke-width:2.5;stroke-dasharray:2 12}
+.box a{position:relative;z-index:1;min-height:112px;display:flex;align-items:flex-end;padding:14px 16px;text-decoration:none;font:700 17px/1.25 "Golos Text",sans-serif;color:#fff8e6;background:linear-gradient(90deg,#0000 76%,var(--r) 76% 86%,#0000 86%),var(--p),var(--b);border-radius:3px;transition:transform .2s;box-shadow:0 8px 12px #0003}
+.box a:nth-of-type(4){grid-area:2/3}.box a:nth-of-type(5){grid-area:2/2}.box a:nth-of-type(6){grid-area:2/1}
+.box a:nth-of-type(n+7){grid-row:3}
+.box em{position:absolute;z-index:2;left:-12px;top:-26px;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:#fff6e0;color:#8f2f2b;border:3px solid #8f2f2b;font:800 21px/1 "Golos Text",sans-serif}
+.box a.was em{background:#46614f;border-color:#46614f;color:#fff8ea}.box a.was{filter:saturate(.75)}
+.box a.next{outline:4px solid var(--gold);outline-offset:8px;border-radius:8px}
+.box a.next::after{content:attr(data-go);position:absolute;right:-6px;bottom:-16px;padding:5px 12px;border-radius:99px;background:var(--gold);color:#2a1808;font:700 14px/1.3 "Golos Text",sans-serif}
 .box a::before{content:"";position:absolute;left:-5px;right:-5px;top:-12px;height:24px;border-radius:3px;background:linear-gradient(90deg,#0000 75.6%,var(--r) 75.6% 85.4%,#0000 85.4%),linear-gradient(#3a241830,#3a241830),var(--b)}
-.box svg{position:absolute;right:calc(19% - 32px);top:-38px;width:64px;height:34px;fill:var(--r);stroke:#4030246e;stroke-width:1.5}
+.box a svg{position:absolute;right:calc(19% - 32px);top:-38px;width:64px;height:34px;fill:var(--r);stroke:#4030246e;stroke-width:1.5}
 .box span{padding-right:26%;text-shadow:0 1px 2px #3a241880}.box a:hover{transform:translateY(-3px) rotate(-.7deg)}
 
-section{position:relative;padding-block:clamp(40px,5vw,68px)}
-section::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:repeating-linear-gradient(90deg,#b39c6c 0 9px,#0000 9px 18px)}
+section{padding:0 clamp(8px,2vw,20px) clamp(22px,3vw,40px)}.ask,.tree{padding:clamp(22px,3vw,40px) clamp(8px,2vw,20px) 0}.tree{padding-bottom:clamp(22px,3vw,40px)}
 .ch{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:22px clamp(24px,4vw,52px);align-items:start;margin-top:20px}
 .stage .photo{transform:rotate(var(--t,-.7deg))}.stage .bub{margin:22px 6px 0 14px}
-.cmd{display:inline-flex;align-items:center;gap:10px;max-width:100%;min-height:46px;text-align:left;padding:9px 13px;border:1.5px solid #bfa876;border-radius:8px;background:#fbf4e2;font:500 15px/1.35 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
-.cmd svg{flex:none;width:17px;height:17px;stroke:var(--cherry);fill:none;stroke-width:2}
-.cmd:hover{border-color:var(--cherry)}.main .cmd{border:2px solid var(--cherry);font-size:16px}
-.cmd.ok{background:var(--pine);border-color:var(--pine);color:#fff8e6}.cmd.ok svg{stroke:#fff8e6}
-.chat{margin-top:14px;background:#dccba3;border-radius:14px;padding:13px;display:grid;gap:8px;font-size:15px;line-height:1.42}
-.m{max-width:92%;padding:9px 13px;border-radius:14px;background:#fbf4e2;justify-self:start;border-bottom-left-radius:4px;white-space:pre-line;overflow-wrap:anywhere}
-.m.me{background:#e9c0b2;justify-self:end;border-radius:14px;border-bottom-right-radius:4px}
-.m i{font-style:normal;color:var(--soft);font-size:14px}.m u{text-decoration:none;color:#8a2c25}
-.kb{display:flex;flex-wrap:wrap;gap:6px;max-width:92%}.kb span{flex:1 1 auto;text-align:center;padding:9px 12px;border-radius:9px;background:#c8b487;font-weight:500;font-size:14px}
+.cmd{display:inline-flex;align-items:center;gap:10px;max-width:100%;min-height:46px;text-align:left;padding:9px 13px;border:1.5px solid var(--line);border-radius:8px;background:var(--chip);font:500 15px/1.35 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.cmd svg{flex:none;width:17px;height:17px;stroke:var(--acc);fill:none;stroke-width:2}
+.cmd:hover{border-color:var(--acc)}.main .cmd{border:2px solid var(--acc);font-size:16px}
+.cmd.ok{background:#46614f;border-color:#46614f;color:#fff8e6}.cmd.ok svg{stroke:#fff8e6}
+.chat{margin-top:14px;background:var(--chat);border-radius:14px;padding:13px;display:grid;gap:8px;font-size:15px;line-height:1.42}
+.m{max-width:92%;padding:9px 13px;border-radius:14px;background:var(--mb);color:#33282a;justify-self:start;border-bottom-left-radius:4px;white-space:pre-line;overflow-wrap:anywhere}
+.m.me{background:var(--me);justify-self:end;border-radius:14px;border-bottom-right-radius:4px}
+.m i{font-style:normal;color:#6a5a55;font-size:14px}.m u{text-decoration:none;color:#8a2c25}
+.kb{display:flex;flex-wrap:wrap;gap:6px;max-width:92%}.kb span{flex:1 1 auto;text-align:center;padding:9px 12px;border-radius:9px;background:var(--kb);font-weight:500;font-size:14px}
 .more{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:13px}.more li>span{display:block;margin-top:4px;color:var(--soft)}
-.day{margin:0}.day div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px dashed #b39c6c}
-.day dt{font:500 21px/1.25 Oswald,sans-serif;color:var(--cherry)}.day dd{margin:0}.tail{margin-top:16px}
+.day{margin:0}.day div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.hint{font-size:15px;color:var(--soft);margin-top:10px}
+.day dt{font:700 20px/1.3 var(--bf);color:var(--acc)}.day dd{margin:0}.tail{margin-top:16px}
 .final{text-align:center}.final .photo{max-width:860px;margin:22px auto 0}.final .bub{max-width:640px;margin:26px auto 0;text-align:left}
-.find{width:100%;max-width:440px;margin-top:14px;min-height:48px;padding:10px 14px;font:16px "Golos Text",sans-serif;border:2px solid #b79f72;border-radius:8px;background:#fbf4e2;color:var(--ink)}
-.r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:6px 24px;align-items:center;padding:10px 0;border-bottom:1px dashed #b39c6c}.r small{display:block;font-size:14px;color:var(--soft)}
-footer{padding-block:26px;font-size:15px;color:var(--soft);border-top:2px solid var(--line)}
+.find{width:100%;max-width:440px;margin-top:14px;min-height:48px;padding:10px 14px;font:16px var(--bf);border:2px solid var(--line);border-radius:8px;background:var(--chip);color:var(--ink)}
+.r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:6px 24px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}.r small{display:block;font-size:14px;color:var(--soft)}
+footer{padding:4px 8px 110px}footer .w{font-size:15px;color:var(--soft)}footer .sheet{padding-block:16px}
+.pick{position:fixed;z-index:12;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:6px;padding:7px;border-radius:14px;background:#1b1512ee;color:#fff;font:14px "Golos Text",sans-serif;box-shadow:0 6px 20px #0008}
+.pick label{display:grid;gap:2px;font-size:13px;padding-inline:4px}.pick select{min-height:40px;font:16px "Golos Text",sans-serif;background:#fff;color:#221;border:0;border-radius:8px;padding:0 8px;color-scheme:light}
 @media(min-width:761px){.side .bub::before{top:40px;left:-29px;width:30px;height:34px;clip-path:polygon(100% 0,100% 100%,0 18%)}.side .bub::after{top:43.5px;left:-21px;width:25px;height:26px;clip-path:polygon(100% 0,100% 100%,0 18%)}}
 @media(max-width:760px){
 .cover .w,.ch,.r{grid-template-columns:minmax(0,1fr)}.cover .w{padding-inline:8px;gap:24px}.cover .photo{transform:none}.side{padding-inline:8px}
-.btn{flex:1 1 100%}.box{grid-template-columns:repeat(2,minmax(0,1fr));gap:46px 18px}.box a{font-size:16px;padding:12px}.box a:last-child{grid-column:1/-1}
+.btn{flex:1 1 100%}.box{grid-template-columns:minmax(0,1fr);gap:52px;margin-inline:14px 6px}.box a,.box a:nth-of-type(n){grid-area:auto;width:66%;min-height:100px;padding:12px 14px}.box a:nth-of-type(even){justify-self:end}
 nav .w{gap:8px;padding-inline:8px}.wire b{width:23px;height:27px;margin-top:13px;font-size:12px}.when{font-size:17px}
+.pick{left:8px;right:8px;transform:none}.pick label{flex:1}.pick select{width:100%}[data-v=knit] .w.sheet{padding-inline:22px}[data-v=knit] .stage{margin-inline:-4px}
 .stage{margin-inline:-8px}.stage .photo{padding:7px}.m,.kb{max-width:96%}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dot,.osd .rec::before,.bub i.hit,.lens.focus img,.lens.focus .af{animation:none}.lens img,.box a{transition:none}}
 </style></head><body>
-<header class="cover"><div class="w"><div id="cov"></div>
-<div class="side"><div id="hi"></div><p class="lead">Домашнее видео о том, что Аффрора умеет делать за тебя в Телеграме. Девять роликов, девять подарков. Картинку можно тронуть: камера наведётся и приблизит.</p></div></div></header>
-<nav aria-label="Подарки"><div class="w"><div class="wire" id="wire"></div><span class="when" id="when">24 дек</span></div></nav>
-<div class="ask" id="ask0"><div class="w"><h2>Сначала честный вопрос</h2><div id="qst"></div><div class="go"><button class="btn" data-a="yes" aria-pressed="false">Да, конечно</button><button class="btn b" data-a="so" aria-pressed="false">Ну, есть нюансы</button></div><div id="ans" aria-live="polite"></div></div></div>
-<div class="tree" id="tree"><div class="w"><h2>Твои подарки</h2><div class="box" id="box"></div></div></div>
+<div class="bg"></div>
+<header class="cover"><div class="w sheet"><div id="cov"></div>
+<div class="side"><div id="hi"></div><p class="lead" id="lead"></p><p class="hint" id="hint"></p></div></div></header>
+<nav aria-label="Подарки"><div class="w"><div class="wire" id="wire"></div><span class="when" id="when" aria-live="off">0 из 9</span></div></nav>
+<div class="ask" id="ask0"><div class="w sheet"><h2 id="qhead"></h2><div id="qst"></div><div class="go"><button class="btn" data-a="yes" aria-pressed="false">Да, конечно</button><button class="btn b" data-a="so" aria-pressed="false">Ну, есть нюансы</button></div><div id="ans" aria-live="polite"></div></div></div>
+<div class="tree" id="tree"><div class="w sheet"><h2>Под ёлкой</h2><p class="order">Открывай по порядку, от первого к девятому: каждый следующий подарок опирается на предыдущий.</p><div class="box" id="box"></div></div></div>
 <main id="main"></main>
-<footer><div class="w">Тестовая версия. Офферы, вебы и цифры в примерах учебные.</div></footer>
+<div class="pick"><label>Оформление<select id="pv"><option value="letter">1. Стол и письмо</option><option value="wall">2. Обои</option><option value="knit">3. Свитер</option><option value="night">4. Ночь</option></select></label><label>Тексты<select id="pt"><option value="A">A. Колкая</option><option value="B">B. Домашняя</option><option value="C">C. Суховатая</option></select></label></div>
+<footer><div class="w sheet">Тестовая версия. Офферы, вебы и цифры в примерах учебные.</div></footer>
 <div class="sr" id="live" aria-live="polite"></div>
 <script>{
-const L={"hi": "Так, огонёк горит. Привет, меня зовут Аффрора, и с этой секунды твоя работа станет неприлично лёгкой.", "good": "Сразу к делу: примерное поведение весь год или подарки придётся выбивать слезами?", "yes": "Ой, нимб чуть набок съехал, поправь. Ладно, верю, ангелочек.", "so": "Нюансы — это моя любимая серая зона. Расскажешь по секрету, я никому не сдам.", "talk": "Не вымучивай правильные формулировки. Пиши как думаешь, а рабочий смысл я вытащу сама.", "offer": "Гео, симптом, обрывок бренда — называй что угодно. Мой экспресс привезёт нужную банку быстрее, чем ты моргнёшь.", "pick": "Только покажи мне своего веба. Лучший оффер под его связку я выберу сама, у меня на них нюх.", "ask": "Выбить условия у рекламодателя — моя забота. Я составлю запрос так, что отказать будет просто стыдно.", "message": "Сбрось мне суть, а я упакую её в идеальный текст для веба. Он ни за что не догадается, кто автор.", "orders": "М-м, хрустит отлично... Кстати, я уже перерыла заказы твоих вебов и нашла, где именно просел апрув.", "push": "Утром я сама принесу цифры прямо к твоему кофе, а вечером подведу итоги. Тебе даже звать меня не нужно.", "remember": "Мф-м... Дай ключи изо рта выну! Капы отслежу, дедлайны напомню, чужих вебов подстрахую, пока коллега в отпуске, — выдыхай.", "help": "Пробки выбило, но я на связи. Если в работе что-то замкнёт или запутаешься — спроси меня напрямую, я разрулю.", "final": "Двенадцать! С Новым годом тебя. Наливай до краёв, а обо всех делах с завтрашнего дня позабочусь я."};
+const SETS={"A": {"title": "Тебе повезло!", "lead": "Меня зовут Аффрора, и я теперь в твоём рабочем Телеграме. Под ёлкой девять подарков: в каждом то, что я умею делать за тебя. Восхищаться можно по ходу.", "hint": "Нажми на картинку и рассмотри меня поближе", "hi": "Я Аффрора. Уши мои, колпак праздничный, а твоя возня с офферами теперь тоже моя.", "qhead": "Признавайся сразу", "good": "Как у тебя с поведением в этом году? Учти, врать эльфу в лицо — плохая примета.", "yes": "Ни секунды на раздумья, какая наглость. Мне нравится, забирай все девять.", "so": "Садись ближе и рассказывай, начни с самого неприличного. Подарки подождут.", "fhead": "С наступающим!", "final": "Лейте до краёв, друзья, а обо всей рутине с завтрашнего дня позабочусь я.", "ch": {"talk": {"h": "Говори как хочешь", "say": "Хоть командой, хоть «слушай, найди мне там…». Я мешаю оливье, глажу и болтаю по телефону, уж тебя-то пойму.", "cap": ["Три дела сразу", "Утюг уже дымится"]}, "offer": {"h": "Оффер за секунду", "say": "Назови страну, нишу или имя — достану оффер раньше, чем паровоз пройдёт круг. Мы соревновались, он обижен.", "cap": ["Ковёр занят", "Машинист неотразим"]}, "pick": {"h": "Подбор под веба", "say": "Покажи мне веба, и я скажу, какой оффер ему к лицу. Текст для него тоже напишу, тебе останется переслать.", "cap": ["Капсулу левее", "Нет, правее"]}, "ask": {"h": "Запрос реклу", "say": "Хочешь ставку, кап, гарант? Оформлю запрос реклу и принесу ответ. Отказать мне трудно, но некоторые умудряются.", "cap": ["Просит пять", "Даю три"]}, "message": {"h": "Сообщения вебам", "say": "Скажи, о чём речь, и я напишу вебу от твоего имени. Отправишь тоже от своего, я сегодня щедрая.", "cap": ["Язык помогает", "Чернила сопротивлялись"]}, "orders": {"h": "Где просел апрув", "say": "Крыша просела ещё до меня. А вот где у твоих вебов просел апрув и почему, я сейчас покажу.", "cap": ["Крыша была", "Свидетелей не было"]}, "push": {"h": "Сводка утром, итоги вечером", "say": "В таком виде я никому не показываюсь, а тебе ещё и сводку принесла. Вечером зайду с итогами, уже причёсанная.", "cap": ["Причёска авторская", "До кофе не трогать"]}, "remember": {"h": "Напомню, дождусь, подстрахую", "say": "Напомню о делах, скажу, когда появится нужный кап. Коллега в отпуске? Открою тебе его вебов. Дверь закрою сама.", "cap": ["Верхняя пошла", "Помощь не предлагать"]}, "help": {"h": "Спроси или пожалуйся", "say": "Эта кроха оставила без света меня. Меня! Так что жалуйся, я в настроении. И спрашивай, если неясно, что как работает.", "cap": ["Виновная найдена", "Вину не признаёт"]}}}, "B": {"title": "Заходи, не разувайся!", "lead": "Аффрора режет оливье, наряжает ёлку и между делом показывает, с чем поможет тебе в рабочем боте. Под ёлкой девять подарков, в каждом по одному её умению.", "hint": "Нажми на картинку, вблизи видно все мелочи", "hi": "Ты рано, у меня ёлка ещё полуголая. Ладно, проходи. Я Аффрора, буду помогать тебе с офферами и вебами.", "qhead": "Пока чайник греется", "good": "Скажи честно, весь год было примерное поведение? Подарки отдам в любом случае, просто любопытно.", "yes": "Верю. Держи мандарин и садись к ёлке, разворачивать долго: их там девять.", "so": "Да у кого их нет. Я сегодня печенье сожгла и всем говорю, что это шоколадное.", "fhead": "С наступающим!", "final": "Лейте до краёв, друзья, а обо всей рутине с завтрашнего дня позабочусь я.", "ch": {"talk": {"h": "Пиши своими словами", "say": "Пиши мне как подруге, с опечатками и без запятых. Помнишь команду — давай командой, я и так и так пойму.", "cap": ["Варежки нашлись", "Утюг забыт"]}, "offer": {"h": "Найду нужный оффер", "say": "Суставы, Германия? Держи, второй вагон. Можешь просто назвать оффер по имени, его я тоже сразу найду.", "cap": ["Вагон суставов", "Мандарины едут зайцем"]}, "pick": {"h": "Офферы для твоего веба", "say": "Этому вебу капсулу или баночку? Расскажи, что он льёт, я подберу и напишу текст, который ему переслать.", "cap": ["Суставы стеклянные", "Табуретка с характером"]}, "ask": {"h": "Спрошу у рекла", "say": "Пока я тут мёрзну, решай, что просить у рекла: ставку, кап или гарант. Запрос оформлю, ответ принесу, какой дадут.", "cap": ["Ёлка уже родная", "Варежки на верёвочке"]}, "message": {"h": "Напишу вебу за тебя", "say": "«Привет» или «добрый вечер»? Ладно, сама выберу. С тебя суть, с меня письмо вебу, потом перешлёшь.", "cap": ["Снегирь подглядывает", "Чай остыл"]}, "orders": {"h": "Разберу заказы вебов", "say": "Ой. Ну да, ем. Давай пока заказы твоих вебов разберу: увидишь, где просел апрув и почему. Печенье не бери.", "cap": ["Печенье с загаром", "Домик с форточкой"]}, "push": {"h": "Утренняя сводка и итоги", "say": "Солнце пришлось рисовать, зато сводка настоящая. Сама пришлю её утром, а вечером напишу, чем кончился день.", "cap": ["Солнце — пальцем", "Подушка победила причёску"]}, "remember": {"h": "Ничего не забуду", "say": "Фключи… тьфу. Ключи! О делах напомню, про нужный кап скажу, а уйдёт коллега в отпуск — открою тебе его вебов.", "cap": ["Ключи невкусные", "Записок больше, чем зеркала"]}, "help": {"h": "Спросить и пожаловаться", "say": "Садись, тут свечка. Непонятно, как что работает, — спрашивай меня. Что-то не так — жалуйся, передам куда надо.", "cap": ["Света нет", "Зато носки тёплые"]}}}, "C": {"title": "Опись подарков", "lead": "Аффрора помогает менеджерам в рабочем боте. Девять её умений оформлены как подарки: в каждом написано, что она делает и какой командой её звать. Ленты возвращать не нужно.", "hint": "Картинки увеличиваются по нажатию", "hi": "Аффрора. Буду помогать тебе в Телеграме с офферами и вебами. Колпак до января, уши постоянно.", "qhead": "Вопрос для протокола", "good": "Перед выдачей подарков положено спросить: поведение за год было хорошее? Справку не требую.", "yes": "Записала с твоих слов, проверять не буду. Подарки выдаются в полном объёме.", "so": "Нюансы в графу не помещаются, пишу «хорошо». Подробности жду устно, после шампанского.", "fhead": "С наступающим!", "final": "Лейте до краёв, друзья, а обо всей рутине с завтрашнего дня позабочусь я.", "ch": {"talk": {"h": "Команда или обычный текст", "say": "Команды короче, но учить их необязательно. Напиши как есть, я разберу. Говори громче, тут утюг шипит.", "cap": ["Трубка — плечом", "Ящик — бедром", "Утюг — сам"]}, "offer": {"h": "Поиск оффера", "say": "Состав принимает заявки по стране, нише и имени оффера. Прибывает сразу, стоянка на ковре.", "cap": ["Состав: баночки", "Проводник лежит"]}, "pick": {"h": "Что предложить вебу", "say": "Смотрю, что за веб и что он льёт. Подходящее вешаю, остальное в чемодан. Текст для него прилагаю.", "cap": ["Суставы не ронять", "Тюбики повыше"]}, "ask": {"h": "Ставка, кап, гарант", "say": "Оформляю запрос реклу, возвращаюсь с ответом. Ответ бывает разный. Этот вот с бородой тоже думает.", "cap": ["Три пальца", "Встречных предложений нет"]}, "message": {"h": "Текст для веба", "say": "Составляю вебам сообщения от твоего имени. Проверка и отправка за тобой, кляксы остаются у меня.", "cap": ["Чернила на щеке", "Снегирь — свидетель"]}, "orders": {"h": "Разбор заказов", "say": "Недостача крыши к делу не относится. Смотрим заказы твоих вебов: где просел апрув и по какой причине.", "cap": ["Минус скат крыши", "Печенье списано"]}, "push": {"h": "Сводки по расписанию", "say": "Утром сводка, вечером итоги, просить не надо. Во что мне обходится утро, видно по волосам.", "cap": ["Рассвет ручной работы", "Будильник доволен"]}, "remember": {"h": "Напоминания, капы, замены", "say": "Несу напоминания о делах, новости о нужном капе и вебов коллеги, пока он в отпуске. Придержи верхнюю коробку.", "cap": ["Груз негабаритный", "Дверь с ноги"]}, "help": {"h": "Вопросы и жалобы", "say": "Вопросы, как что работает, принимаю и в темноте. Жалобы тоже. Первая уже есть: на лампочку, от меня.", "cap": ["Одна на всю гирлянду", "Фонарик дежурит"]}}}};let L=SETS.A;const save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}},load=k=>{try{return localStorage.getItem(k)}catch{return null}};
 /* окно Telegram: на всю высоту, шапка в цвет бумаги, прокрутка вниз не сворачивает окно. В браузере ничего не делает */
 const tgUp=()=>{const t=window.Telegram?.WebApp;if(!t?.initData)return;t.ready();t.expand();try{t.setHeaderColor('#eadfc6');t.setBackgroundColor('#eadfc6')}catch{}try{t.disableVerticalSwipes()}catch{}};
 window.Telegram?tgUp():document.getElementById('tgjs')?.addEventListener('load',tgUp);
@@ -130,44 +164,46 @@ const cmd=t=>`<button class="cmd" data-c="${t}"><span>${t}</span><svg viewBox="0
 const me=t=>`<div class="m me">${t}</div>`, bot=t=>`<div class="m">${t}</div>`, kb=(...b)=>`<div class="kb">${b.map(x=>`<span>${x}</span>`).join('')}</div>`;
 const bub=(t,x)=>`<div class="bub"${x?` style="--x:${x}"`:''} data-t="${t}"></div>`;
 /* кадр: картинка, её размер, дата, время, таймкод в секундах, заряд, точка фокуса, подпись файла */
-const shot=(p,extra='')=>`<div class="photo"><button class="lens" data-s="${p.s}" style="--fx:${p.f[0]}%;--fy:${p.f[1]}%;--b:${p.b}%" aria-label="Приблизить кадр: ${p.alt}"><img src="img3/${p.i}.webp" width="${p.w||1200}" height="${p.h||800}" alt="${p.alt}"${p.w?'':' loading="lazy"'} style="transform-origin:${p.f[0]}% ${p.f[1]}%">${extra}<span class="glass"></span><span class="osd" aria-hidden="true"><span class="co"></span><span class="rec">REC</span><span class="tc"></span><span class="bat"></span><span class="dt">${p.d} 2026  ${p.t}</span><span class="zm">W ▪▫▫ T</span></span><span class="af"></span></button>${p.m?`<div class="meta">${p.m.map(x=>`<span>${x}</span>`).join('')}</div>`:''}</div>`;
+const shot=(p,extra='')=>`<div class="photo"><button class="lens" data-s="${p.s}" style="--fx:${p.f[0]}%;--fy:${p.f[1]}%;--b:${p.b}%" aria-label="Приблизить кадр: ${p.alt}"><img src="img4/${p.i}.webp" width="${p.w||1200}" height="${p.h||800}" alt="${p.alt}"${p.w?'':' loading="lazy"'} style="transform-origin:${p.f[0]}% ${p.f[1]}%">${extra}<span class="glass"></span><span class="osd" aria-hidden="true"><span class="co"></span><span class="rec">REC</span><span class="tc"></span><span class="bat"></span><span class="dt">17 дек 2026</span><span class="zm">W ▪▫▫ T</span></span><span class="af"></span></button>${p.m?`<div class="meta">${p.m.map(x=>`<span>${x}</span>`).join('')}</div>`:''}</div>`;
 const COL=['#dda94a','#c8665a','#86a98a','#d58fa0','#8aa5c4'], PAP=['#a0453d','#5a6f95','#55745f','#a9607a','#b4713f'],
 PAT=['radial-gradient(circle at 10px 10px,#fff3 0 2px,#0000 3px) 0 0/20px 20px','repeating-linear-gradient(45deg,#ffffff1c 0 6px,#0000 6px 14px)','linear-gradient(#0000,#0000)'];
 const CH=[
-{id:'talk',h:'Говори как удобно',p:{i:'01_phone',s:74,d:'24 дек',t:'19:12',b:88,f:[50,40],alt:'Аффрора у комода говорит по телефону, мешает оливье и закрывает ящик бедром',m:['клип 01','дел сразу: 5','слушаю внимательно']},main:'/menu',
+{id:'talk',p:{i:'01_phone',s:74,b:88,f:[50,40],alt:'Аффрора у комода говорит по телефону, мешает оливье и закрывает ящик бедром'},main:'/menu',
  chat:me('какие ставки у 10001 в Италии')+bot('<b>Веб 10001 · Италия</b>\n<u>Demoflex IT - joints</u> · 42$\n<u>Cardiolis IT - hypertension</u> · 38$\n\n<i>↪ выполнила: /rate 10001 Италия</i>')+me('а в Польше?')+bot('<b>Веб 10001 · Польша</b>\n<u>Demoflex PL - joints</u> · 35$'),
  more:[['/reset','Забываю прошлый разговор и начинаю с чистого листа.']],tail:'Вернуться к старому разговору: ответь на любое моё сообщение из него.'},
-{id:'offer',h:'Любой оффер',p:{i:'02_train',s:211,d:'25 дек',t:'18:40',b:80,f:[50,40],alt:'Аффрора лежит на ковре и снимает золотую баночку с вагона игрушечного поезда',m:['клип 02','снято с пола','поезд идёт по расписанию']},main:'/offer Польша суставы',
+{id:'offer',p:{i:'02_train',s:211,b:80,f:[50,40],alt:'Аффрора лежит на ковре и снимает золотую баночку с вагона игрушечного поезда'},main:'/offer Польша суставы',
  chat:me('/offer Польша суставы')+bot('🇵🇱 <b>Польша · суставы</b>\n\n<u>Demoflex PL - joints</u> · ставка 35$ · цена на ленде 155 PLN · капсулы\n<i>апрув 31% (наша стата: 420 лидов, 5 вебов)</i>\n\n<u>Artrolin PL low - joints</u> · ставка 28$ · цена на ленде 99 PLN · гель\n<i>⚠️ капа на гео нет</i>')+kb('📋 Вебу'),
  more:[['/info Demoflex PL','О самом товаре: состав, мокап, живые фото, часы КЦ, ограничения.'],['/cap Польша','Где есть кап, у какого рекла и сколько свободно.']]},
-{id:'pick',h:'Подбор под веба',p:{i:'03_tree',s:356,d:'26 дек',t:'20:05',b:72,f:[50,35],alt:'Аффрора на табурете выбирает для ёлки между стеклянной капсулой и баночкой',m:['клип 03','дублей: 14','победила капсула']},main:'/offers Италия суставы FB',
+{id:'pick',p:{i:'03_tree',s:356,b:72,f:[50,35],alt:'Аффрора на табурете выбирает для ёлки между стеклянной капсулой и баночкой'},main:'/offers Италия суставы FB',
  chat:me('/offers Италия суставы FB')+bot('<b>Суставы × Италия</b>\n1. 🇮🇹 <u>Demoflex IT - joints</u>\n<b>Ставка:</b> 42$ · <b>Кап:</b> свободно 120\n<b>Апрув:</b> 34% (наша стата)\n\n💡 Самый ровный апрув на этом гео, кап открыт.')+kb('📋 Вебу'),
  more:[['/offers Мексика простатит новичок','Метки «новичок» и «новорег» учитываю в подборе.']]},
-{id:'ask',h:'Условия у рекла',p:{i:'04_market',s:498,d:'27 дек',t:'17:31',b:61,f:[50,40],alt:'Аффрора торгуется с бородатым продавцом на ёлочном базаре под снегом',m:['клип 04','минус 12','скидка: выбита']},main:'/ask 10001 Demoflex PL ставка 38 кап 50 фб',
+{id:'ask',p:{i:'04_market',s:498,b:61,f:[50,40],alt:'Аффрора торгуется с бородатым продавцом на ёлочном базаре под снегом'},main:'/ask 10001 Demoflex PL ставка 38 кап 50 фб',
  chat:me('/ask 10001 Demoflex PL ставка 38 кап 50 фб')+bot('Собрала 1 строку. Рекл определён по базе.')+kb('📋 Скопировать для таблицы')+bot('<b>Ответ рекла · веб 10001</b>\n<u>Demoflex PL - joints</u>\nСтавка 38$ · кап 50')+kb('📋 Вебу','📋 Вебу фул'),
  more:[['/ask компенс 10001 Demoflex PL','Запрос компенсации вебу.']],tail:'Строку ты вставляешь в таблицу согласований. Ответ приходит сюда сам.'},
-{id:'message',h:'Письма вебам',p:{i:'05_letters',s:633,d:'28 дек',t:'23:48',b:52,f:[50,40],alt:'Аффрора подписывает открытки за кухонным столом, на форточке ждёт снегирь',m:['клип 05','чернила: везде','снегирь: в кадре']},main:'/message 10001 Demoflex PL стопают с пятницы, куда перевести',
+{id:'message',p:{i:'05_letters',s:633,b:52,f:[50,40],alt:'Аффрора подписывает открытки за кухонным столом, на форточке ждёт снегирь'},main:'/message 10001 Demoflex PL стопают с пятницы, куда перевести',
  chat:me('/message 10001 Demoflex PL стопают с пятницы, куда перевести')+bot('Привет! Demoflex PL в пятницу уходит на стоп. Предлагаю перевести трафик на Artrolin PL: те же суставы, ставка 35$, кап есть. Переключаем?'),
  more:[['/message 10001 отправь набор по Demoflex PL','Условия, состав, мокап файлом и архив живых фото.'],['/message 10001 фидбек по трафику за неделю','Разбор его заказов, готовый к отправке.']],tail:'Скрин переписки тоже подойдёт: фото с подписью /message 10001 что ответить.'},
-{id:'orders',h:'Где просело',p:{i:'06_gingerbread',s:790,d:'29 дек',t:'16:20',b:41,f:[50,40],alt:'Аффрору застукали: она жуёт кусок крыши пряничного домика',m:['клип 06','удалить!','улика съедена']},main:'/orders 10001 7 дней',
+{id:'orders',p:{i:'06_gingerbread',s:790,b:41,f:[50,40],alt:'Аффрору застукали: она жуёт кусок крыши пряничного домика'},main:'/orders 10001 7 дней',
  chat:me('/orders 10001 7 дней')+bot('<b>Веб 10001 · 7 дней</b>\n210 лидов · апрув 29%, по сети 33%\n\nПросел <u>Demoflex PL - joints</u>: 24% против 31%\nГлавная причина отказов: не дозвонились, 38 лидов'),
  more:[['/orders вчера','Все твои вебы сразу за вчерашний день.'],['/rate 10001 Польша','Персональные ставки веба из админки.'],['/add 10001','Закрепить веба за собой.']]},
-{id:'push',h:'Утром и вечером',p:{i:'07_morning',s:902,d:'30 дек',t:'07:54',b:33,f:[50,40],alt:'Аффрора в пижаме с кружкой рисует солнце на замёрзшем окне',m:['клип 07','снято до кофе','не пересматривать']},
+{id:'push',p:{i:'07_morning',s:902,b:33,f:[50,40],alt:'Аффрора в пижаме с кружкой рисует солнце на замёрзшем окне'},
  day:[['10:00','Утренняя сводка: кого стопнуть сегодня, новые запуски, просадки апрува, новости по гео.'],['Днём','Ответы рекла на твои запросы, новости базы, открытые капы.'],['18:30','Вечерняя: что запустилось и где проблемы с лидами.'],['Пн–пт','На связи с 9:00 до 21:00 по Москве. Накопленное за выходные приходит в понедельник в 10:00.']],more:[]},
-{id:'remember',h:'Память и замены',p:{i:'08_gifts',s:1044,d:'30 дек',t:'21:17',b:24,f:[50,40],alt:'Аффрора с башней подарков выше головы закрывает дверь ногой, ключи в зубах',m:['клип 08','подарков: 6','рук: 2']},main:'/trigger 10001 зайти к вебу, когда появится кап на Италии',
+{id:'remember',p:{i:'08_gifts',s:1044,b:24,f:[50,40],alt:'Аффрора с башней подарков выше головы закрывает дверь ногой, ключи в зубах'},main:'/trigger 10001 зайти к вебу, когда появится кап на Италии',
  chat:me('/trigger 10001 зайти к вебу, когда появится кап на Италии')+bot('🔔 Поставила триггер.')+bot('🔥 <b>Сработал триггер</b>\nКап на Италии появился: свободно 80\nЧто сделать: зайти к вебу 10001')+kb('✅ Готово','🔔 Ждать следующего'),
  more:[['/task завтра в 11 позвонить 10001','Напомню в срок, с кнопкой «+1 ч».'],['/sub','На время отпуска вебы и сводки коллеги открыты тебе.'],['/mute до 18:00','Молчу до назначенного часа. На команды отвечаю.']]},
-{id:'help',h:'Если что-то не так',p:{i:'09_fuse',s:1180,d:'31 дек',t:'18:03',b:13,f:[50,40],alt:'Аффрора сидит в темноте с фонариком и смотрит на перегоревшую лампочку',m:['клип 09','ISO 6400','виновата лампочка']},main:'/how как поставить замену на неделю',
+{id:'help',p:{i:'09_fuse',s:1180,b:13,f:[50,40],alt:'Аффрора сидит в темноте с фонариком и смотрит на перегоревшую лампочку'},main:'/how как поставить замену на неделю',
  chat:me('/how как поставить замену на неделю')+bot('Командой /sub. Например: /sub Аня неделя. Её вебы откроются тебе, сводки и ответы рекла по ним придут копией.')+kb('📖 /sub — подробно'),
  more:[['/how как настроить постбек в Keitaro','Техника тоже ко мне: постбек, API, выплаты, телефоны.'],['/feed апрув по Польше старый','Отзыв Диме. Можно ответом на моё сообщение.'],['/send','Знаешь про оффер то, чего нет у меня? Пришли.']]}];
 const CHEAT=[['Офферы','/offer Польша суставы','Найти оффер'],['Офферы','/info Demoflex PL','Состав, КЦ, мокап, живые фото'],['Офферы','/cap Польша','Свободный кап'],['Офферы','/offers Италия суставы FB','Подбор под веба'],['Вебы','/ask 10001 Demoflex PL ставка 38 кап 50 фб','Запрос условий реклу'],['Вебы','/message 10001 не лил месяц','Текст вебу'],['Вебы','/orders 10001 7 дней','Разбор заказов'],['Вебы','/rate 10001','Персональные ставки'],['Вебы','/add 10001','Закрепить веба за собой'],['Скрины','/screen','Фото с подписью: замазать чужое, выписать цифры'],['Скрины','/stat','Отклоны от рекла: готовый текст вебу'],['Вопросы','/how как настроить постбек в Keitaro','Как что работает: я и техника'],['Вопросы','/q сравни Demoflex full и low','Любой вопрос по базе'],['Порядок','/task завтра в 11 позвонить 10001','Напоминание'],['Порядок','/trigger кап на Италии','Оповещение на событие'],['Порядок','/sub','Замена коллеги'],['Порядок','/mute 2ч','Не беспокоить'],['Порядок','/send','Прислать инфу по офферу'],['Порядок','/feed','Отзыв Диме']];
-$('#cov').innerHTML=shot({i:'00_cover',w:1080,h:1349,s:3,d:'24 дек',t:'18:58',b:96,f:[50,46],alt:'Аффрора в колпаке эльфа наклонилась к самой камере и проверяет, идёт ли запись'},'<h1>С наступающим!</h1>');
-$('#hi').innerHTML=bub(L.hi);$('#qst').innerHTML=bub(L.good);
-$('#main').innerHTML=CH.map((c,i)=>`<section id="${c.id}"><div class="w"><h2>${c.h}</h2><div class="ch"><div class="stage" style="--t:${i%2?'.6deg':'-.7deg'}">${shot(c.p)}${bub(L[c.id],c.x)}</div><div>${c.day?`<dl class="day">${c.day.map(d=>`<div><dt>${d[0]}</dt><dd>${d[1]}</dd></div>`).join('')}</dl>`:`<div class="main">${cmd(c.main)}</div><div class="chat">${c.chat}</div>`}${c.more.length?`<ul class="more">${c.more.map(m=>`<li>${cmd(m[0])}<span>${m[1]}</span></li>`).join('')}</ul>`:''}${c.tail?`<p class="tail">${c.tail}</p>`:''}</div></div></div></section>`).join('')
-+`<section id="final" class="final"><div class="w"><h2>С Новым годом!</h2>${shot({i:'10_midnight',s:1437,d:'31 дек',t:'23:59',b:3,f:[50,40],alt:'Аффрора с бенгальским огнём тепло улыбается и тянется выключить камеру',m:['последний клип','батарея: на честном слове']})}${bub(L.final)}</div></section>`
-+`<section id="cheat"><div class="w"><h2>Шпаргалка</h2><label for="q">Все команды на одном экране. Ищи по слову или по делу.</label><br><input class="find" id="q" type="search" placeholder="Например: кап" autocomplete="off"><div id="list" style="margin-top:12px"></div></div></section>`;
-$('#box').innerHTML=CH.map((c,i)=>`<a href="#${c.id}" style="--b:${PAP[(i*2)%5]};--p:${PAT[i%3]};--r:${i%2?'#efe0bd':'#d1a24e'}"><svg viewBox="0 0 64 34" aria-hidden="true"><path d="M30 24C20 4 4 0 3 11s14 16 27 13ZM34 24C44 4 60 0 61 11s-14 16-27 13Z"/><path d="M27 18h10v11H27z"/></svg><span>${c.h}</span></a>`).join('');
-$('#wire').innerHTML=CH.map((c,i)=>`<a href="#${c.id}" style="--c:${COL[i%5]}" title="${c.h}" aria-label="${i+1}. ${c.h}"><b>${i+1}</b></a>`).join('');
+const road=()=>{const b=$('#box').getBoundingClientRect(),p=all('#box a').map(a=>{const q=a.getBoundingClientRect();return[q.left-b.left+q.width/2,q.top-b.top+q.height/2]});if(!p.length||!b.width)return;
+let d=`M${p[0]}`;for(let i=1;i<p.length;i++){const[x,y]=p[i-1],[u,v]=p[i];d+=Math.abs(v-y)<9?`L${u},${v}`:`C${x},${(y+v)/2} ${u},${(y+v)/2} ${u},${v}`}all('#box>svg path').forEach(e=>e.setAttribute('d',d))};
+const draw=()=>{$('#cov').innerHTML=shot({i:'00_cover',w:1080,h:1482,s:3,b:96,f:[50,46],alt:'Аффрора в колпаке эльфа наклонилась к зрителю, за ней полунаряженная комната'},`<h1>${L.title}</h1>`);
+$('#hi').innerHTML=bub(L.hi);$('#lead').textContent=L.lead;$('#hint').textContent=L.hint;$('#qhead').textContent=L.qhead;$('#ans').innerHTML='';all('[data-a]').forEach(x=>x.setAttribute('aria-pressed','false'));$('#qst').innerHTML=bub(L.good);
+$('#main').innerHTML=CH.map((c,i)=>`<section id="${c.id}"><div class="w sheet"><h2>${L.ch[c.id].h}</h2><div class="ch"><div class="stage" style="--t:${i%2?'.6deg':'-.7deg'}">${shot({...c.p,m:L.ch[c.id].cap})}${bub(L.ch[c.id].say,c.x)}</div><div>${c.day?`<dl class="day">${c.day.map(d=>`<div><dt>${d[0]}</dt><dd>${d[1]}</dd></div>`).join('')}</dl>`:`<div class="main">${cmd(c.main)}</div><div class="chat">${c.chat}</div>`}${c.more.length?`<ul class="more">${c.more.map(m=>`<li>${cmd(m[0])}<span>${m[1]}</span></li>`).join('')}</ul>`:''}${c.tail?`<p class="tail">${c.tail}</p>`:''}</div></div><a class="btn onward" href="#${CH[i+1]?.id||'final'}">${CH[i+1]?`Подарок ${i+2}: ${L.ch[CH[i+1].id].h}`:'Все девять открыты, дальше тост'} <span aria-hidden="true">→</span></a></div></section>`).join('')
++`<section id="final" class="final"><div class="w sheet"><h2>${L.fhead}</h2>${shot({i:'10_toast',s:1437,b:3,f:[50,40],alt:'Аффрора открыто улыбается и протягивает зрителю бокал шампанского, в другой руке бенгальский огонь'})}${bub(L.final)}</div></section>`
++`<section id="cheat"><div class="w sheet"><h2>Шпаргалка</h2><label for="q">Все команды на одном экране. Ищи по слову или по делу.</label><br><input class="find" id="q" type="search" placeholder="Например: кап" autocomplete="off"><div id="list" style="margin-top:12px"></div></div></section>`;
+$('#box').innerHTML=CH.map((c,i)=>`<a href="#${c.id}" data-go="${i?'Теперь этот':'Начни отсюда'}" style="--b:${PAP[(i*2)%5]};--p:${PAT[i%3]};--r:${i%2?'#efe0bd':'#d1a24e'}"><svg viewBox="0 0 64 34" aria-hidden="true"><path d="M30 24C20 4 4 0 3 11s14 16 27 13ZM34 24C44 4 60 0 61 11s-14 16-27 13Z"/><path d="M27 18h10v11H27z"/></svg><em>${i+1}</em><span>${L.ch[c.id].h}</span></a>`).join('');$('#box').insertAdjacentHTML('afterbegin','<svg aria-hidden="true"><path/><path/></svg>');road();
+$('#wire').innerHTML=CH.map((c,i)=>`<a href="#${c.id}" style="--c:${COL[i%5]}" title="${L.ch[c.id].h}" aria-label="${i+1}. ${L.ch[c.id].h}"><b>${i+1}</b></a>`).join('')};draw();
 
 /* печать реплики */
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches, NOISE='#%&*+=/\\<>|!?$01', CPS=40, going=new Set();
@@ -179,29 +215,34 @@ if(now-tick>33)tick=now;if(going.size)raf=requestAnimationFrame(run)};
 const see=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&!e.target.done){see.unobserve(e.target);going.add(e.target);raf||=requestAnimationFrame(run)}},{threshold:.35});
 all('.bub').forEach(prep);
 document.addEventListener('click',e=>{const b=e.target.closest('.bub');if(b&&!b.done&&b.L)end(b);
-const a=e.target.closest('[data-a]');if(a){all('[data-a]').forEach(x=>x.setAttribute('aria-pressed',x===a));$('#ans').innerHTML=bub(L[a.dataset.a])+'<div class="go"><a class="btn" href="#tree">Открыть подарки</a></div>';prep($('#ans .bub'))}});
+const a=e.target.closest('[data-a]');if(a){all('[data-a]').forEach(x=>x.setAttribute('aria-pressed',x===a));$('#ans').innerHTML=bub(L[a.dataset.a])+'<div class="go"><a class="btn" href="#tree">К подаркам</a></div>';prep($('#ans .bub'))}});
 
 /* камера: наводка при появлении, таймкод, приближение по тапу */
-const lens=all('.lens'),vis=new Set(),pull=l=>{l.classList.remove('focus');void l.offsetWidth;l.classList.add('focus')};
+let lens=all('.lens');const vis=new Set(),pull=l=>{l.classList.remove('focus');void l.offsetWidth;l.classList.add('focus')};
 const tc=l=>{const s=+l.dataset.s+(calm?0:(performance.now()-(l.t0??=performance.now()))/1000),z=n=>String(n|0).padStart(2,'0');$('.tc',l).textContent=`${z(s/3600)}:${z(s/60%60)}:${z(s%60)}:${z(s%1*25)}`};
-lens.forEach(tc);
+
 const cam=new IntersectionObserver(es=>{for(const e of es){const l=e.target;if(e.isIntersecting){vis.add(l);if(!l.seen){l.seen=1;const im=$('img',l);im.complete?pull(l):im.addEventListener('load',()=>pull(l),{once:true})}}else vis.delete(l)}},{threshold:.3});
-lens.forEach(l=>{cam.observe(l);l.addEventListener('click',e=>{const r=l.getBoundingClientRect(),on=!l.classList.contains('zoom');
+const shoot=()=>{lens=all('.lens');lens.forEach(tc);lens.forEach(l=>{cam.observe(l);l.addEventListener('click',e=>{const r=l.getBoundingClientRect(),on=!l.classList.contains('zoom');
 if(on&&e.detail){const x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;l.style.setProperty('--fx',x+'%');l.style.setProperty('--fy',y+'%');$('img',l).style.transformOrigin=`${x}% ${y}%`}
-l.classList.toggle('zoom',on);$('.zm',l).textContent=on?'W ▫▫▪ T':'W ▪▫▫ T';pull(l)})});
+l.classList.toggle('zoom',on);$('.zm',l).textContent=on?'W ▫▫▪ T':'W ▪▫▫ T';pull(l)})});};shoot();
+new ResizeObserver(road).observe($('#box'));document.fonts?.ready.then(road);
 if(!calm)setInterval(()=>vis.forEach(tc),120);
 
 const list=()=>{const q=$('#q').value.trim().toLowerCase();$('#list').innerHTML=CHEAT.filter(x=>x.join(' ').toLowerCase().includes(q)).map(x=>`<div class="r"><div>${x[2]}<small>${x[0]}</small></div><div>${cmd(x[1])}</div></div>`).join('')||'<p>Такой команды нет. Попробуй другое слово: ставка, кап, скрин.</p>'};
-list();$('#q').addEventListener('input',list);
+list();document.addEventListener('input',e=>{if(e.target.id==='q')list()});
 document.addEventListener('click',async e=>{const b=e.target.closest('.cmd');if(!b)return;
 let ok=true;try{await navigator.clipboard.writeText(b.dataset.c)}catch{const t=document.createElement('textarea');t.value=b.dataset.c;t.style.cssText='position:fixed;top:0;opacity:0';document.body.append(t);t.select();try{ok=document.execCommand('copy')}catch{ok=false}t.remove()}
 if(!ok){const r=document.createRange();r.selectNodeContents(b.firstChild);getSelection().removeAllRanges();getSelection().addRange(r)}
 $('#live').textContent=ok?'Скопировано':'Не скопировалось, текст выделен';
 if(ok){const s=b.firstChild;s.textContent='Скопировано';b.classList.add('ok');clearTimeout(b.t);b.t=setTimeout(()=>{s.textContent=b.dataset.c;b.classList.remove('ok')},1200)}});
 
-const wire=all('#wire a'),secs=all('main section');let far=-1;
+let wire=all('#wire a'),secs=all('main section'),far=-1;
 const mark=()=>{let i=-1;secs.forEach((s,k)=>{if(s.getBoundingClientRect().top<innerHeight*.45)i=k});far=Math.max(far,Math.min(i,8));
 wire.forEach((a,k)=>{a.classList.toggle('lit',k<=far);k===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});
-$('#when').textContent=i<0?'24 дек':i>8?'31 дек':CH[i].p.d};
+$('#when').textContent=(far+1)+' из 9';all('#box a').forEach((a,k)=>{a.classList.toggle('was',k<=far);a.classList.toggle('next',k===far+1)})};
 addEventListener('scroll',mark,{passive:true});mark();
+/* переключатель вариантов: только для выбора, в готовом гайде его не будет */
+const pv=$('#pv'),pt=$('#pt'),setV=v=>{document.documentElement.dataset.v=v;pv.value=v;save('gv',v)},setT=t=>{L=SETS[t];pt.value=t;save('gt',t);const id=secs.find(s=>s.getBoundingClientRect().bottom>90&&s.getBoundingClientRect().top<innerHeight)?.id;vis.clear();going.clear();draw();all('.bub').forEach(prep);shoot();list();wire=all('#wire a');secs=all('main section');if(id)document.getElementById(id).scrollIntoView({behavior:'instant'});mark()};
+pv.addEventListener('change',()=>setV(pv.value));pt.addEventListener('change',()=>setT(pt.value));
+const h=location.hash.match(/^#([a-z]+)-([ABC])$/),v0=h?h[1]:load('gv'),t0=h?h[2]:load('gt');if(v0&&[...pv.options].some(o=>o.value===v0))setV(v0);if(t0&&SETS[t0]&&t0!=='A')setT(t0);
 }</script></body></html>
