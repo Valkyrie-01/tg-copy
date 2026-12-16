@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru" data-v="knit" data-c="card"><head><meta charset="utf-8">
+<html lang="ru" data-v="knit"><head><meta charset="utf-8">
 <title>С наступающим от Аффроры</title>
 <meta name="claude:search" content="Новогодний гайд по Telegram-боту для менеджеров. Помощница Аффрора, эльф в красном колпаке, дарит девять пронумерованных подарков, в каждом умение бота с примером и командой. Иллюстрации в духе старых открыток, дорожка подарков по порядку, реплики в баблах, шпаргалка команд. Есть переключатель фона и набора текстов.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,24 +21,11 @@ img{max-width:100%;height:auto;display:block}button{font:inherit;color:inherit;c
 .w{max-width:1120px;margin:auto;padding-inline:clamp(16px,4vw,40px)}
 .sheet{max-width:1080px;margin:0 auto;padding-block:clamp(28px,3.8vw,50px);position:relative;isolation:isolate}
 .sheet::before,.sheet::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
-/* 1. войлочная заплатка, пришитая к свитеру */
-[data-c=felt] .sheet{background:url(card/felt.webp) 0 0/520px;border-radius:24px;box-shadow:inset 0 2px 1px #fff9,inset 0 -3px 3px #8a6a3c44,0 3px 0 #b79b6d,0 12px 22px #0006}
-[data-c=felt] .sheet::before{inset:9px;border:3px dashed #a5323a;border-radius:16px;opacity:.75}
-/* 2. старая открытка: фигурный край, печатная рамка */
-[data-c=card]{--sheet:#f3e8cb}
-[data-c=card] .sheet::before{background:url(card/card.webp) 0 0/520px;-webkit-mask:linear-gradient(#000 0 0) center/calc(100% - 13px) calc(100% - 13px) no-repeat,radial-gradient(circle closest-side,#000 96%,#0000) 0 0/13px 13px round;mask:linear-gradient(#000 0 0) center/calc(100% - 13px) calc(100% - 13px) no-repeat,radial-gradient(circle closest-side,#000 96%,#0000) 0 0/13px 13px round}
-[data-c=card] .sheet::after{inset:5px -2px -5px 4px;background:#2a0d0d80;filter:blur(5px);z-index:-2}
-[data-c=card] .sheet{outline:1.5px solid #97382f99;outline-offset:-17px;box-shadow:inset 0 0 0 21px #0000,inset 0 0 0 22px #97382f55}
-/* 3. крафтовая обёртка, бечёвка с бантом */
-[data-c=kraft]{--soft:#5d4433;--acc:#8c2a2c;--say:#8c2a2c;--line:#a9814f;--chat:#cfa876;--kb:#b98f5c}
-[data-c=kraft] .sheet{background:linear-gradient(90deg,#0000 49.8%,#8a653522 50%,#fff3 50.2%,#0000 50.6%),url(card/kraft.webp) 0 0/520px;border-radius:2px;box-shadow:0 2px 2px #0004,0 14px 24px #0006;padding-top:calc(clamp(28px,3.8vw,50px) + 26px)}
-[data-c=kraft] .sheet::before{inset:20px 0 auto;height:7px;background:repeating-linear-gradient(115deg,#b3262f 0 6px,#fff3e0 6px 12px);border-radius:4px;box-shadow:0 2px 2px #0005}
-[data-c=kraft] .sheet::after{inset:-2px auto auto 50%;width:92px;height:56px;margin-left:-46px;z-index:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 56' fill='none' stroke-linecap='round'%3E%3Cg stroke='%23fff3e0' stroke-width='6'%3E%3Cpath id='a' d='M46 25C30 4 8 4 8 17s22 16 38 8M46 25C62 4 84 4 84 17s-22 16-38 8M46 25 30 52M46 25l17 26'/%3E%3C/g%3E%3Cg stroke='%23b3262f' stroke-width='6' stroke-dasharray='1 10'%3E%3Cpath d='M46 25C30 4 8 4 8 17s22 16 38 8M46 25C62 4 84 4 84 17s-22 16-38 8M46 25 30 52M46 25l17 26'/%3E%3C/g%3E%3Ccircle cx='46' cy='25' r='6' fill='%23b3262f'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 2px 1px #0005)}
-/* 4. лён с вышитой каймой */
-[data-c=linen]{--sheet:#efe6d4;--line:#c9b797}
-[data-c=linen] .sheet{background:url(card/linen.webp) 0 0/520px;border-radius:4px;box-shadow:inset 0 0 0 5px #e2d4b8,inset 0 0 0 6px #b9a57d55,0 3px 5px #0004,0 14px 24px #0006;padding-block:calc(clamp(28px,3.8vw,50px) + 62px)}
-[data-c=linen] .sheet::before,[data-c=linen] .sheet::after{inset:16px 12px auto;height:64px;background:url(card/band.webp) center/84px 64px round}
-[data-c=linen] .sheet::after{inset:auto 12px 16px}
+/* карточка: старая открытка: фигурный край, печатная рамка */
+[data-v=knit]{--sheet:#f3e8cb}
+.sheet::before{background:url(card/card.webp) 0 0/520px;-webkit-mask:linear-gradient(#000 0 0) center/calc(100% - 13px) calc(100% - 13px) no-repeat,radial-gradient(circle closest-side,#000 96%,#0000) 0 0/13px 13px round;mask:linear-gradient(#000 0 0) center/calc(100% - 13px) calc(100% - 13px) no-repeat,radial-gradient(circle closest-side,#000 96%,#0000) 0 0/13px 13px round}
+.sheet::after{inset:5px -2px -5px 4px;background:#2a0d0d80;filter:blur(5px);z-index:-2}
+.sheet{outline:1.5px solid #97382f99;outline-offset:-17px;box-shadow:inset 0 0 0 21px #0000,inset 0 0 0 22px #97382f55}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 /* открытка с кадром и наложением камеры */
@@ -132,12 +119,11 @@ section{padding:0 clamp(12px,3vw,32px) clamp(38px,5vw,68px)}.ask,.tree{padding:c
 .more{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:13px}.more li>span{display:block;margin-top:4px;color:var(--soft)}
 .day{margin:0}.day div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
 .hint{font-size:15px;color:var(--soft);margin-top:10px}
-.pick{position:fixed;z-index:12;left:50%;bottom:10px;transform:translateX(-50%);padding:7px;border-radius:14px;background:#1b1512ee;color:#fff;box-shadow:0 6px 20px #0008;font:15px "Golos Text",sans-serif;width:min(330px,94vw)}.pick label{display:flex;gap:8px;align-items:center;padding-left:6px}.pick select{flex:1;min-height:44px;font:16px "Golos Text",sans-serif;background:#fff;color:#221;border:0;border-radius:8px;padding:0 8px;color-scheme:light}
 .day dt{font:700 20px/1.3 var(--bf);color:var(--acc)}.day dd{margin:0}.tail{margin-top:16px}
 .final{text-align:center}.final .photo{max-width:860px;margin:22px auto 0}.final .bub{max-width:640px;margin:26px auto 0;text-align:left}
 .find{width:100%;max-width:440px;margin-top:14px;min-height:48px;padding:10px 14px;font:16px var(--bf);border:2px solid var(--line);border-radius:8px;background:var(--chip);color:var(--ink)}
 .r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:6px 24px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}.r small{display:block;font-size:14px;color:var(--soft)}
-footer{padding:4px 12px 90px}footer .w{font-size:15px;color:var(--soft)}footer .sheet{padding-block:16px}
+footer{padding:4px 12px 28px}footer .w{font-size:15px;color:var(--soft)}footer .sheet{padding-block:16px}
 @media(min-width:761px){.side .bub::before{top:40px;left:-29px;width:30px;height:34px;clip-path:polygon(100% 0,100% 100%,0 18%)}.side .bub::after{top:43.5px;left:-21px;width:25px;height:26px;clip-path:polygon(100% 0,100% 100%,0 18%)}}
 @media(max-width:760px){
 .cover .w,.ch,.r{grid-template-columns:minmax(0,1fr)}.cover .w{padding-inline:8px;gap:24px}.cover .photo{transform:none}.side{padding-inline:8px}
@@ -155,7 +141,6 @@ nav .w{gap:8px;padding-inline:8px}.wire b{width:23px;height:27px;margin-top:13px
 <div class="ask" id="ask0"><div class="w sheet"><h2 id="qhead"></h2><div id="qst"></div><div class="go"><button class="btn" data-a="yes" aria-pressed="false">Да, конечно</button><button class="btn b" data-a="so" aria-pressed="false">Ну, есть нюансы</button></div><div id="ans" aria-live="polite"></div></div></div>
 <div class="tree" id="tree"><div class="w sheet"><h2>Под ёлкой</h2><p class="order">Открывай по порядку, от первого к девятому: каждый следующий подарок опирается на предыдущий.</p><div class="box" id="box"></div></div></div>
 <main id="main"></main>
-<div class="pick"><label>Карточка<select id="pc"><option value="felt">1. Войлок</option><option value="card" selected>2. Старая открытка</option><option value="kraft">3. Крафт с бечёвкой</option><option value="linen">4. Лён с вышивкой</option></select></label></div>
 <footer><div class="w sheet">Тестовая версия. Офферы, вебы и цифры в примерах учебные.</div></footer>
 <div class="sr" id="live" aria-live="polite"></div>
 <script>{
@@ -240,12 +225,19 @@ if(!ok){const r=document.createRange();r.selectNodeContents(b.firstChild);getSel
 $('#live').textContent=ok?'Скопировано':'Не скопировалось, текст выделен';
 if(ok){const s=b.firstChild;s.textContent='Скопировано';b.classList.add('ok');clearTimeout(b.t);b.t=setTimeout(()=>{s.textContent=b.dataset.c;b.classList.remove('ok')},1200)}});
 
-let wire=all('#wire a'),secs=all('main section'),far=-1;
-const mark=()=>{let i=-1;secs.forEach((s,k)=>{if(s.getBoundingClientRect().top<innerHeight*.45)i=k});far=Math.max(far,Math.min(i,8));
-wire.forEach((a,k)=>{a.classList.toggle('lit',k<=far);k===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});
-$('#when').textContent=(far+1)+' из 9';all('#box a').forEach((a,k)=>{a.classList.toggle('was',k<=far);a.classList.toggle('next',k===far+1)})};
+/* открытым подарок считается, если на нём задержались: прыжок к шпаргалке мимо глав ничего не засчитывает */
+const wire=all('#wire a'),secs=all('main section'),seen=new Set();let now=-2,wait=0;
+try{JSON.parse(localStorage.getItem('gifts')||'[]').forEach?.(n=>{if(n>=0&&n<9)seen.add(n)})}catch{}
+const paint=()=>{let nx=0;while(seen.has(nx))nx++;wire.forEach((a,k)=>a.classList.toggle('lit',seen.has(k)));$('#when').textContent=seen.size+' из 9';
+all('#box a').forEach((a,k)=>{a.classList.toggle('was',seen.has(k));a.classList.toggle('next',k===nx)})};
+const mark=()=>{let i=-1;secs.forEach((s,k)=>{if(s.getBoundingClientRect().top<innerHeight*.45)i=k});if(i===now)return;now=i;clearTimeout(wait);
+wire.forEach((a,k)=>k===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+if(i>=0&&i<9&&!seen.has(i))wait=setTimeout(()=>{seen.add(i);paint();try{localStorage.setItem('gifts',JSON.stringify([...seen]))}catch{}},700)};
+paint();
 addEventListener('scroll',mark,{passive:true});mark();
-/* выбор карточки: только для макета */
-const pc=$('#pc'),setC=c=>{document.documentElement.dataset.c=c;pc.value=c;try{localStorage.setItem('gc',c)}catch{};road()};pc.addEventListener('change',()=>setC(pc.value));
-{let c=location.hash.slice(1);if(!(c in{felt:1,card:1,kraft:1,linen:1}))try{c=localStorage.getItem('gc')}catch{};if(c&&[...pc.options].some(o=>o.value===c))setC(c)}
+/* Окно бота: пока оно открыто, Telegram по любой другой кнопке показывает его же. Менеджера нет 15 минут — закрываем (как окно сводки) */
+{const AWAY=15*60e3;let t=0,left=0;const tg=()=>window.Telegram?.WebApp,close=()=>{if(tg()?.initData)tg().close()};
+const gone=()=>{if(!left){left=Date.now();t=setTimeout(close,AWAY)}},back=()=>{if(left&&Date.now()-left>AWAY)close();left=0;clearTimeout(t)};
+document.addEventListener('visibilitychange',()=>document.hidden?gone():back());addEventListener('blur',gone);addEventListener('focus',back);addEventListener('pointerdown',back);addEventListener('scroll',back,{passive:true});
+const on=()=>{tg()?.onEvent?.('deactivated',gone);tg()?.onEvent?.('activated',back)};tg()?on():document.getElementById('tgjs')?.addEventListener('load',on)}
 }</script></body></html>
