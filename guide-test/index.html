@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Видео от Аффроры, макет</title>
+<meta name="claude:search" content="Макет новогоднего гайда для менеджеров по Telegram-боту. Помощница Аффрора снимает домашнее видео, пока готовится к празднику: девять подарков, в каждом умение бота. Выцветшие бумажные открытки с наложенным видоискателем камеры, печатающиеся реплики в баблах, вопрос, хорошо ли ты себя вёл, гирлянда-навигация и шпаргалка команд.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<script id="tgjs" async src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&family=Oswald:wght@500&family=Pacifico&family=Tiny5&display=swap">
+<style>
+:root{color-scheme:light;--n:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .34 0 0 0 0 .2 0 0 0 .55 -.2'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E");--paper:#eadfc6;--sheet:#f5ecd7;--ink:#40302a;--soft:#6b564a;--cherry:#97382f;--pine:#46614f;--night:#465779;--gold:#b98a3a;--line:#c9b68f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth;background:var(--paper)}
+body{margin:0;color:var(--ink);font:16px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip;background:radial-gradient(60vw 420px at 92% 300px,#d9c69a66,#0000),radial-gradient(50vw 500px at 4% 1500px,#d3bd8f55,#0000),var(--n),var(--paper)}
+h1,h2,p{margin:0}h1,h2{font-family:Pacifico,"Golos Text",cursive;font-weight:400;line-height:1.25}
+h2{font-size:clamp(29px,4.4vw,44px);color:var(--cherry);text-shadow:1.5px 1.5px 0 #e0b78a}
+img{max-width:100%;height:auto;display:block}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--night);outline-offset:3px}
+.w{max-width:1120px;margin:auto;padding-inline:clamp(16px,4vw,40px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* открытка с кадром и наложением камеры */
+.photo{position:relative;padding:9px;background:var(--sheet);border-radius:9px 12px 8px 13px;box-shadow:0 1px 0 #fff8 inset,0 2px 3px #5a40203d,0 14px 26px #5a402033}
+.photo::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(135deg,#b08a4a55,#0000 9%),linear-gradient(315deg,#b08a4a66,#0000 8%),linear-gradient(45deg,#b08a4a33,#0000 6%)}
+.lens{position:relative;display:block;width:100%;padding:0;border:0;overflow:hidden;border-radius:5px;background:#2a1f1a;cursor:zoom-in;container-type:inline-size;text-align:left}
+.lens.zoom{cursor:zoom-out}
+.lens img{width:100%;filter:sepia(.14) saturate(.86) contrast(.95);transition:transform .5s cubic-bezier(.3,.7,.2,1),filter .5s}
+.lens.zoom img{transform:scale(1.9)}
+.lens.focus img{animation:focus 1.1s ease-out}
+@keyframes focus{0%{filter:sepia(.14) saturate(.8) blur(9px);scale:1.05}45%{filter:sepia(.14) blur(2px)}62%{filter:sepia(.14) blur(4px)}100%{filter:sepia(.14) saturate(.86) contrast(.95) blur(0);scale:1}}
+.glass{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(#0000 0 2px,#1a0f0a12 2px 3px),linear-gradient(112deg,#ffb36a3d,#0000 26%),radial-gradient(ellipse at center,#0000 60%,#20120a70 100%);box-shadow:inset 7px 0 12px -7px #ff3a4a99,inset -7px 0 12px -7px #35d0ff99}
+.osd{position:absolute;inset:0;pointer-events:none;color:#fff;font:clamp(15px,3.5cqw,23px)/1 Tiny5,ui-monospace,monospace;text-shadow:1px 1px 0 #000c,0 0 4px #0008;letter-spacing:.03em}
+.osd>*{position:absolute}.osd,.meta,.when{text-transform:uppercase}
+.osd .co{inset:4.5% 3.5%;background:linear-gradient(#fff,#fff) 0 0/20px 2px,linear-gradient(#fff,#fff) 0 0/2px 20px,linear-gradient(#fff,#fff) 100% 0/20px 2px,linear-gradient(#fff,#fff) 100% 0/2px 20px,linear-gradient(#fff,#fff) 0 100%/20px 2px,linear-gradient(#fff,#fff) 0 100%/2px 20px,linear-gradient(#fff,#fff) 100% 100%/20px 2px,linear-gradient(#fff,#fff) 100% 100%/2px 20px;background-repeat:no-repeat;opacity:.85}
+.osd .rec{left:7%;top:8%}.osd .rec::before{content:"";display:inline-block;width:.6em;height:.6em;margin-right:.4em;border-radius:50%;background:#ff3030;animation:rec 1.1s steps(2,jump-none) infinite}
+@keyframes rec{to{opacity:.15}}
+.osd .tc{right:7%;top:8%;font-variant-numeric:tabular-nums}
+.osd .bat{right:7%;top:calc(8% + 1.5em);width:1.7em;height:.8em;border:2px solid #fff;background:linear-gradient(90deg,#fff var(--b,70%),#0000 0);background-clip:content-box;padding:1px}
+.osd .dt{left:7%;bottom:8%;color:#ffc36b}
+.osd .zm{right:7%;bottom:8%}
+.af{position:absolute;left:var(--fx,50%);top:var(--fy,40%);width:64px;height:48px;margin:-24px 0 0 -32px;opacity:0;pointer-events:none;border:2px solid #ffe08a;clip-path:polygon(0 0,28% 0,28% 100%,72% 100%,72% 0,100% 0,100% 100%,0 100%)}
+.lens.focus .af{animation:af 1.3s ease-out}
+@keyframes af{0%{opacity:0;transform:scale(1.8)}25%,55%{opacity:1;transform:scale(1)}65%{opacity:.2}75%,88%{opacity:1;border-color:#8dffa6}100%{opacity:0}}
+.meta{display:flex;flex-wrap:wrap;gap:2px 14px;padding:8px 4px 0;font:16px/1.3 Tiny5,ui-monospace,monospace;color:var(--soft)}
+
+/* бабл: печать с шумом из диалога Марии (Cake is a Lie), здесь чернилами по бумаге */
+.bub{position:relative;background:#fbf4e2;border:2.5px solid var(--ink);border-radius:26px 22px 28px 20px/22px 28px 20px 26px;padding:16px 22px 18px;font:500 clamp(20px,2vw,24px)/1.36 Oswald,sans-serif;letter-spacing:.01em;color:var(--cherry);box-shadow:3px 4px 0 #8a6a3c40}
+.bub::before,.bub::after{content:"";position:absolute;clip-path:polygon(0 100%,100% 100%,18% 0)}
+.bub::before{width:34px;height:30px;top:-29px;left:var(--x,56px);background:var(--ink)}
+.bub::after{width:26px;height:25px;top:-21px;left:calc(var(--x,56px) + 3.5px);background:#fbf4e2}
+.bub .wd{white-space:nowrap}.bub i{font-style:normal;position:relative}
+.bub i.off{opacity:0}.bub i.scr{-webkit-text-fill-color:#0000}
+.bub i.scr::after{content:attr(data-s);position:absolute;inset:0;text-align:center;clip-path:inset(0);-webkit-text-fill-color:var(--night)}
+.bub i.hit{animation:hit .22s ease-out both}@keyframes hit{from{color:#1c0d08;text-shadow:0 0 3px #97382fb0}}
+.dot{display:inline-block;width:.42em;height:.42em;border-radius:50%;margin-left:.5em;background:#d8453a;animation:rec 1s steps(2,jump-none) infinite}.bub.fin .dot{display:none}
+
+.btn{min-height:50px;display:inline-flex;align-items:center;justify-content:center;padding:10px 22px;border-radius:10px 13px 9px 14px;font-weight:700;text-decoration:none;border:2px solid var(--cherry);background:var(--cherry);color:#fff5e0}
+.btn.b{background:none;color:var(--cherry)}.btn[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:#fff5e0}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+
+.cover .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(14px,3vw,40px) 44px}
+.cover .photo{transform:rotate(-1.3deg)}
+.cover h1{position:absolute;z-index:1;inset:calc(8% + 2.4em*.4) 4% auto;text-align:center;font-size:11.4cqw;color:#f7e9cb;text-shadow:0 .03em 0 #97382f,0 .07em .14em #0009;transform:rotate(-2deg)}
+.lead{margin-top:20px;font-size:17px;max-width:34em}
+
+nav{position:sticky;top:0;z-index:6;background:var(--n),#e2d3b0;border-block:2px solid var(--line);box-shadow:0 3px 8px #5a402022}
+nav .w{display:flex;align-items:center;gap:12px;height:62px}
+.wire{flex:1;display:flex;justify-content:space-between;position:relative;max-width:620px}
+.wire::before{content:"";position:absolute;left:0;right:0;top:11px;border-top:2px solid var(--pine)}
+.wire a{position:relative;flex:1;height:48px;display:grid;place-items:center;text-decoration:none;font-size:13px;font-weight:700;color:var(--soft)}
+.wire a::before{content:"";position:absolute;top:7px;width:8px;height:8px;background:var(--gold);border-radius:2px}
+.wire b{width:26px;height:30px;margin-top:14px;display:grid;place-items:center;border-radius:50%/40% 40% 60% 60%;background:#f5ecd7;border:1.5px solid #b7a277;transition:background-color .3s}
+.wire a.lit b{background:var(--c);border-color:#6b564a;color:#2d1c14}
+.wire a[aria-current] b{outline:2.5px solid var(--ink);outline-offset:2px}
+.when{flex:none;margin-left:auto;font:19px/1 Tiny5,ui-monospace,monospace;color:var(--ink)}
+.when::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:#d8453a;margin-right:.4em}
+
+.ask{padding-block:40px 8px;text-align:center}.ask .bub{max-width:640px;margin:26px auto 0;text-align:left}.ask .bub::before,.ask .bub::after{display:none}.ask .go{justify-content:center}
+#ans{min-height:1px}
+.tree{padding-block:34px 60px}
+.box{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:46px 20px;margin-top:56px}
+.box a{position:relative;min-height:104px;display:flex;align-items:flex-end;padding:14px 16px;text-decoration:none;font-weight:700;font-size:17px;line-height:1.25;color:#fff8e6;background:linear-gradient(90deg,#0000 76%,var(--r) 76% 86%,#0000 86%),var(--p),var(--b);border-radius:3px;transition:transform .2s;box-shadow:0 8px 12px #5a40202e}
+.box a::before{content:"";position:absolute;left:-5px;right:-5px;top:-12px;height:24px;border-radius:3px;background:linear-gradient(90deg,#0000 75.6%,var(--r) 75.6% 85.4%,#0000 85.4%),linear-gradient(#3a241830,#3a241830),var(--b)}
+.box svg{position:absolute;right:calc(19% - 32px);top:-38px;width:64px;height:34px;fill:var(--r);stroke:#4030246e;stroke-width:1.5}
+.box span{padding-right:26%;text-shadow:0 1px 2px #3a241880}.box a:hover{transform:translateY(-3px) rotate(-.7deg)}
+
+section{position:relative;padding-block:clamp(40px,5vw,68px)}
+section::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:repeating-linear-gradient(90deg,#b39c6c 0 9px,#0000 9px 18px)}
+.ch{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:22px clamp(24px,4vw,52px);align-items:start;margin-top:20px}
+.stage .photo{transform:rotate(var(--t,-.7deg))}.stage .bub{margin:22px 6px 0 14px}
+.cmd{display:inline-flex;align-items:center;gap:10px;max-width:100%;min-height:46px;text-align:left;padding:9px 13px;border:1.5px solid #bfa876;border-radius:8px;background:#fbf4e2;font:500 15px/1.35 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.cmd svg{flex:none;width:17px;height:17px;stroke:var(--cherry);fill:none;stroke-width:2}
+.cmd:hover{border-color:var(--cherry)}.main .cmd{border:2px solid var(--cherry);font-size:16px}
+.cmd.ok{background:var(--pine);border-color:var(--pine);color:#fff8e6}.cmd.ok svg{stroke:#fff8e6}
+.chat{margin-top:14px;background:#dccba3;border-radius:14px;padding:13px;display:grid;gap:8px;font-size:15px;line-height:1.42}
+.m{max-width:92%;padding:9px 13px;border-radius:14px;background:#fbf4e2;justify-self:start;border-bottom-left-radius:4px;white-space:pre-line;overflow-wrap:anywhere}
+.m.me{background:#e9c0b2;justify-self:end;border-radius:14px;border-bottom-right-radius:4px}
+.m i{font-style:normal;color:var(--soft);font-size:14px}.m u{text-decoration:none;color:#8a2c25}
+.kb{display:flex;flex-wrap:wrap;gap:6px;max-width:92%}.kb span{flex:1 1 auto;text-align:center;padding:9px 12px;border-radius:9px;background:#c8b487;font-weight:500;font-size:14px}
+.more{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:13px}.more li>span{display:block;margin-top:4px;color:var(--soft)}
+.day{margin:0}.day div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px dashed #b39c6c}
+.day dt{font:500 21px/1.25 Oswald,sans-serif;color:var(--cherry)}.day dd{margin:0}.tail{margin-top:16px}
+.final{text-align:center}.final .photo{max-width:860px;margin:22px auto 0}.final .bub{max-width:640px;margin:26px auto 0;text-align:left}
+.find{width:100%;max-width:440px;margin-top:14px;min-height:48px;padding:10px 14px;font:16px "Golos Text",sans-serif;border:2px solid #b79f72;border-radius:8px;background:#fbf4e2;color:var(--ink)}
+.r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:6px 24px;align-items:center;padding:10px 0;border-bottom:1px dashed #b39c6c}.r small{display:block;font-size:14px;color:var(--soft)}
+footer{padding-block:26px;font-size:15px;color:var(--soft);border-top:2px solid var(--line)}
+@media(min-width:761px){.side .bub::before{top:40px;left:-29px;width:30px;height:34px;clip-path:polygon(100% 0,100% 100%,0 18%)}.side .bub::after{top:43.5px;left:-21px;width:25px;height:26px;clip-path:polygon(100% 0,100% 100%,0 18%)}}
+@media(max-width:760px){
+.cover .w,.ch,.r{grid-template-columns:minmax(0,1fr)}.cover .w{padding-inline:8px;gap:24px}.cover .photo{transform:none}.side{padding-inline:8px}
+.btn{flex:1 1 100%}.box{grid-template-columns:repeat(2,minmax(0,1fr));gap:46px 18px}.box a{font-size:16px;padding:12px}.box a:last-child{grid-column:1/-1}
+nav .w{gap:8px;padding-inline:8px}.wire b{width:23px;height:27px;margin-top:13px;font-size:12px}.when{font-size:17px}
+.stage{margin-inline:-8px}.stage .photo{padding:7px}.m,.kb{max-width:96%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dot,.osd .rec::before,.bub i.hit,.lens.focus img,.lens.focus .af{animation:none}.lens img,.box a{transition:none}}
+</style></head><body>
+<header class="cover"><div class="w"><div id="cov"></div>
+<div class="side"><div id="hi"></div><p class="lead">Домашнее видео о том, что Аффрора умеет делать за тебя в Телеграме. Девять роликов, девять подарков. Картинку можно тронуть: камера наведётся и приблизит.</p></div></div></header>
+<nav aria-label="Подарки"><div class="w"><div class="wire" id="wire"></div><span class="when" id="when">24 дек</span></div></nav>
+<div class="ask" id="ask0"><div class="w"><h2>Сначала честный вопрос</h2><div id="qst"></div><div class="go"><button class="btn" data-a="yes" aria-pressed="false">Да, конечно</button><button class="btn b" data-a="so" aria-pressed="false">Ну, есть нюансы</button></div><div id="ans" aria-live="polite"></div></div></div>
+<div class="tree" id="tree"><div class="w"><h2>Твои подарки</h2><div class="box" id="box"></div></div></div>
+<main id="main"></main>
+<footer><div class="w">Тестовая версия. Офферы, вебы и цифры в примерах учебные.</div></footer>
+<div class="sr" id="live" aria-live="polite"></div>
+<script>{
+const L={"hi": "Так, красный огонёк горит, значит, пишет. Привет! Я Аффрора, и с сегодняшнего дня я помогаю тебе в Телеграме.", "good": "Прежде чем открывать подарки, вопрос по протоколу: этот год у тебя на подарки или на уголь? Отвечай честно, я всё равно узнаю.", "yes": "Верю. Почти. Подарки твои, разворачивай по одному.", "so": "Нюансы есть у всех, у меня тоже, но мои очаровательные. Подарки всё равно твои.", "talk": "Можешь не учить синтаксис команд, мне хватает обычной человеческой речи. Даже если сформулируешь всё на бегу и без запятых, я всё равно пойму, что нужно.", "offer": "Вторая коробка экономит тебе глаза: забудь про копание в таблицах. Дай мне хоть «суставы в Перу», хоть обрывок имени, и через секунду список у тебя.", "pick": "Отдай мне вводные по вебу — и я сразу соберу, на что ему лучше литься. Вкус у меня безупречный, спорить не советую.", "ask": "Хочешь поднять ставку или выбить кап у рекла — сбрасывай задачу мне. Я всё оформлю и сама принесу ответ, тебе даже кланяться не придётся.", "message": "Напишу твоим вебам ровно твоими словами, ни один не почует подмену. Придётся, правда, сдержаться и не вставлять туда свои любимые шутки.", "orders": "Шестая коробка отвечает за рентген твоих заказов. Я сразу ткну пальцем, в каком месте просели вебы, пока остальные только смотрят на большие цифры.", "push": "Утром приду со сводкой раньше твоего кофе, вечером — с итогами дня. Читай внимательно: я старалась.", "remember": "Запомню твои дела, поймаю нужный кап и пригляжу за вебами коллеги в его отпуск. Только не плоди просрочки — я на них злая.", "help": "Девятая, последняя — если что-то пошло не так или просто заклинило, спрашивай сразу меня. Я отвечаю быстро и почти никогда не закатываю глаза.", "final": "Всё, пробило двенадцать. С Новым годом! Камеру выключаю, а сама остаюсь: пиши, когда понадоблюсь."};
+/* окно Telegram: на всю высоту, шапка в цвет бумаги, прокрутка вниз не сворачивает окно. В браузере ничего не делает */
+const tgUp=()=>{const t=window.Telegram?.WebApp;if(!t?.initData)return;t.ready();t.expand();try{t.setHeaderColor('#eadfc6');t.setBackgroundColor('#eadfc6')}catch{}try{t.disableVerticalSwipes()}catch{}};
+window.Telegram?tgUp():document.getElementById('tgjs')?.addEventListener('load',tgUp);
+const $=(s,r=document)=>r.querySelector(s), all=(s,r=document)=>[...r.querySelectorAll(s)];
+const cmd=t=>`<button class="cmd" data-c="${t}"><span>${t}</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4V4h11v1"/></svg></button>`;
+const me=t=>`<div class="m me">${t}</div>`, bot=t=>`<div class="m">${t}</div>`, kb=(...b)=>`<div class="kb">${b.map(x=>`<span>${x}</span>`).join('')}</div>`;
+const bub=(t,x)=>`<div class="bub"${x?` style="--x:${x}"`:''} data-t="${t}"></div>`;
+/* кадр: картинка, её размер, дата, время, таймкод в секундах, заряд, точка фокуса, подпись файла */
+const shot=(p,extra='')=>`<div class="photo"><button class="lens" data-s="${p.s}" style="--fx:${p.f[0]}%;--fy:${p.f[1]}%;--b:${p.b}%" aria-label="Приблизить кадр: ${p.alt}"><img src="img/${p.i}.webp" width="${p.w||1200}" height="${p.h||800}" alt="${p.alt}"${p.w?'':' loading="lazy"'} style="transform-origin:${p.f[0]}% ${p.f[1]}%">${extra}<span class="glass"></span><span class="osd" aria-hidden="true"><span class="co"></span><span class="rec">REC</span><span class="tc"></span><span class="bat"></span><span class="dt">${p.d} 2026  ${p.t}</span><span class="zm">W ▪▫▫ T</span></span><span class="af"></span></button>${p.m?`<div class="meta">${p.m.map(x=>`<span>${x}</span>`).join('')}</div>`:''}</div>`;
+const COL=['#dda94a','#c8665a','#86a98a','#d58fa0','#8aa5c4'], PAP=['#a0453d','#5a6f95','#55745f','#a9607a','#b4713f'],
+PAT=['radial-gradient(circle at 10px 10px,#fff3 0 2px,#0000 3px) 0 0/20px 20px','repeating-linear-gradient(45deg,#ffffff1c 0 6px,#0000 6px 14px)','linear-gradient(#0000,#0000)'];
+const CH=[
+{id:'talk',h:'Говори как удобно',p:{i:'01_phone',s:74,d:'24 дек',t:'19:12',b:88,f:[50,40],alt:'Аффрора на диване болтает по красному телефону и распутывает гирлянду',m:['клип 01','гирлянда: 1','узлы: много']},main:'/menu',
+ chat:me('какие ставки у 10001 в Италии')+bot('<b>Веб 10001 · Италия</b>\n<u>Demoflex IT - joints</u> · 42$\n<u>Cardiolis IT - hypertension</u> · 38$\n\n<i>↪ выполнила: /rate 10001 Италия</i>')+me('а в Польше?')+bot('<b>Веб 10001 · Польша</b>\n<u>Demoflex PL - joints</u> · 35$'),
+ more:[['/reset','Забываю прошлый разговор и начинаю с чистого листа.']],tail:'Вернуться к старому разговору: ответь на любое моё сообщение из него.'},
+{id:'offer',h:'Любой оффер',p:{i:'02_train',s:211,d:'25 дек',t:'18:40',b:80,f:[50,40],alt:'Аффрора лежит на ковре и снимает золотую баночку с вагона игрушечного поезда',m:['клип 02','снято с пола','поезд идёт по расписанию']},main:'/offer Польша суставы',
+ chat:me('/offer Польша суставы')+bot('🇵🇱 <b>Польша · суставы</b>\n\n<u>Demoflex PL - joints</u> · ставка 35$ · цена на ленде 155 PLN · капсулы\n<i>апрув 31% (наша стата: 420 лидов, 5 вебов)</i>\n\n<u>Artrolin PL low - joints</u> · ставка 28$ · цена на ленде 99 PLN · гель\n<i>⚠️ капа на гео нет</i>')+kb('📋 Вебу'),
+ more:[['/info Demoflex PL','О самом товаре: состав, мокап, живые фото, часы КЦ, ограничения.'],['/cap Польша','Где есть кап, у какого рекла и сколько свободно.']]},
+{id:'pick',h:'Подбор под веба',p:{i:'03_tree',s:356,d:'26 дек',t:'20:05',b:72,f:[50,35],alt:'Аффрора стоит на табурете и выбирает между двумя шариками для ёлки',m:['клип 03','дублей: 14','победила рыбка']},main:'/offers Италия суставы FB',
+ chat:me('/offers Италия суставы FB')+bot('<b>Суставы × Италия</b>\n1. 🇮🇹 <u>Demoflex IT - joints</u>\n<b>Ставка:</b> 42$ · <b>Кап:</b> свободно 120\n<b>Апрув:</b> 34% (наша стата)\n\n💡 Самый ровный апрув на этом гео, кап открыт.')+kb('📋 Вебу'),
+ more:[['/offers Мексика простатит новичок','Метки «новичок» и «новорег» учитываю в подборе.']]},
+{id:'ask',h:'Условия у рекла',p:{i:'04_market',s:498,d:'27 дек',t:'17:31',b:61,f:[50,40],alt:'Аффрора торгуется с бородатым продавцом на ёлочном базаре под снегом',m:['клип 04','минус 12','скидка: выбита']},main:'/ask 10001 Demoflex PL ставка 38 кап 50 фб',
+ chat:me('/ask 10001 Demoflex PL ставка 38 кап 50 фб')+bot('Собрала 1 строку. Рекл определён по базе.')+kb('📋 Скопировать для таблицы')+bot('<b>Ответ рекла · веб 10001</b>\n<u>Demoflex PL - joints</u>\nСтавка 38$ · кап 50')+kb('📋 Вебу','📋 Вебу фул'),
+ more:[['/ask компенс 10001 Demoflex PL','Запрос компенсации вебу.']],tail:'Строку ты вставляешь в таблицу согласований. Ответ приходит сюда сам.'},
+{id:'message',h:'Письма вебам',p:{i:'05_letters',s:633,d:'28 дек',t:'23:48',b:52,f:[50,40],alt:'Аффрора подписывает открытки за кухонным столом, на форточке ждёт снегирь',m:['клип 05','чернила: везде','снегирь: в кадре']},main:'/message 10001 Demoflex PL стопают с пятницы, куда перевести',
+ chat:me('/message 10001 Demoflex PL стопают с пятницы, куда перевести')+bot('Привет! Demoflex PL в пятницу уходит на стоп. Предлагаю перевести трафик на Artrolin PL: те же суставы, ставка 35$, кап есть. Переключаем?'),
+ more:[['/message 10001 отправь набор по Demoflex PL','Условия, состав, мокап файлом и архив живых фото.'],['/message 10001 фидбек по трафику за неделю','Разбор его заказов, готовый к отправке.']],tail:'Скрин переписки тоже подойдёт: фото с подписью /message 10001 что ответить.'},
+{id:'orders',h:'Где просело',p:{i:'06_gingerbread',s:790,d:'29 дек',t:'16:20',b:41,f:[50,40],alt:'Аффрора изучает в лупу пряничный домик с просевшей крышей',m:['клип 06','макро','улика съедена']},main:'/orders 10001 7 дней',
+ chat:me('/orders 10001 7 дней')+bot('<b>Веб 10001 · 7 дней</b>\n210 лидов · апрув 29%, по сети 33%\n\nПросел <u>Demoflex PL - joints</u>: 24% против 31%\nГлавная причина отказов: не дозвонились, 38 лидов'),
+ more:[['/orders вчера','Все твои вебы сразу за вчерашний день.'],['/rate 10001 Польша','Персональные ставки веба из админки.'],['/add 10001','Закрепить веба за собой.']]},
+{id:'push',h:'Утром и вечером',p:{i:'07_morning',s:902,d:'30 дек',t:'07:54',b:33,f:[50,40],alt:'Аффрора в пижаме с кружкой рисует солнце на замёрзшем окне',m:['клип 07','снято до кофе','не пересматривать']},
+ day:[['10:00','Утренняя сводка: кого стопнуть сегодня, новые запуски, просадки апрува, новости по гео.'],['Днём','Ответы рекла на твои запросы, новости базы, открытые капы.'],['18:30','Вечерняя: что запустилось и где проблемы с лидами.'],['Пн–пт','На связи с 9:00 до 21:00 по Москве. Накопленное за выходные приходит в понедельник в 10:00.']],more:[]},
+{id:'remember',h:'Память и замены',p:{i:'08_plants',s:1044,d:'30 дек',t:'21:17',b:24,f:[50,40],alt:'Аффрора с охапкой соседских цветов закрывает дверь ногой',m:['клип 08','цветов: 4','рук: 2']},main:'/trigger 10001 зайти к вебу, когда появится кап на Италии',
+ chat:me('/trigger 10001 зайти к вебу, когда появится кап на Италии')+bot('🔔 Поставила триггер.')+bot('🔥 <b>Сработал триггер</b>\nКап на Италии появился: свободно 80\nЧто сделать: зайти к вебу 10001')+kb('✅ Готово','🔔 Ждать следующего'),
+ more:[['/task завтра в 11 позвонить 10001','Напомню в срок, с кнопкой «+1 ч».'],['/sub','На время отпуска вебы и сводки коллеги открыты тебе.'],['/mute до 18:00','Молчу до назначенного часа. На команды отвечаю.']]},
+{id:'help',h:'Если что-то не так',p:{i:'09_fuse',s:1180,d:'31 дек',t:'18:03',b:13,f:[50,40],alt:'Аффрора сидит в темноте с фонариком и смотрит на перегоревшую лампочку',m:['клип 09','ISO 6400','виновата лампочка']},main:'/how как поставить замену на неделю',
+ chat:me('/how как поставить замену на неделю')+bot('Командой /sub. Например: /sub Аня неделя. Её вебы откроются тебе, сводки и ответы рекла по ним придут копией.')+kb('📖 /sub — подробно'),
+ more:[['/how как настроить постбек в Keitaro','Техника тоже ко мне: постбек, API, выплаты, телефоны.'],['/feed апрув по Польше старый','Отзыв Диме. Можно ответом на моё сообщение.'],['/send','Знаешь про оффер то, чего нет у меня? Пришли.']]}];
+const CHEAT=[['Офферы','/offer Польша суставы','Найти оффер'],['Офферы','/info Demoflex PL','Состав, КЦ, мокап, живые фото'],['Офферы','/cap Польша','Свободный кап'],['Офферы','/offers Италия суставы FB','Подбор под веба'],['Вебы','/ask 10001 Demoflex PL ставка 38 кап 50 фб','Запрос условий реклу'],['Вебы','/message 10001 не лил месяц','Текст вебу'],['Вебы','/orders 10001 7 дней','Разбор заказов'],['Вебы','/rate 10001','Персональные ставки'],['Вебы','/add 10001','Закрепить веба за собой'],['Скрины','/screen','Фото с подписью: замазать чужое, выписать цифры'],['Скрины','/stat','Отклоны от рекла: готовый текст вебу'],['Вопросы','/how как настроить постбек в Keitaro','Как что работает: я и техника'],['Вопросы','/q сравни Demoflex full и low','Любой вопрос по базе'],['Порядок','/task завтра в 11 позвонить 10001','Напоминание'],['Порядок','/trigger кап на Италии','Оповещение на событие'],['Порядок','/sub','Замена коллеги'],['Порядок','/mute 2ч','Не беспокоить'],['Порядок','/send','Прислать инфу по офферу'],['Порядок','/feed','Отзыв Диме']];
+$('#cov').innerHTML=shot({i:'00_cover',w:1080,h:1349,s:3,d:'24 дек',t:'18:58',b:96,f:[50,46],alt:'Аффрора в колпаке эльфа наклонилась к самой камере и проверяет, идёт ли запись'},'<h1>С наступающим!</h1>');
+$('#hi').innerHTML=bub(L.hi);$('#qst').innerHTML=bub(L.good);
+$('#main').innerHTML=CH.map((c,i)=>`<section id="${c.id}"><div class="w"><h2>${c.h}</h2><div class="ch"><div class="stage" style="--t:${i%2?'.6deg':'-.7deg'}">${shot(c.p)}${bub(L[c.id],c.x)}</div><div>${c.day?`<dl class="day">${c.day.map(d=>`<div><dt>${d[0]}</dt><dd>${d[1]}</dd></div>`).join('')}</dl>`:`<div class="main">${cmd(c.main)}</div><div class="chat">${c.chat}</div>`}${c.more.length?`<ul class="more">${c.more.map(m=>`<li>${cmd(m[0])}<span>${m[1]}</span></li>`).join('')}</ul>`:''}${c.tail?`<p class="tail">${c.tail}</p>`:''}</div></div></div></section>`).join('')
++`<section id="final" class="final"><div class="w"><h2>С Новым годом!</h2>${shot({i:'10_midnight',s:1437,d:'31 дек',t:'23:59',b:3,f:[50,40],alt:'Аффрора с бенгальским огнём тепло улыбается и тянется выключить камеру',m:['последний клип','батарея: на честном слове']})}${bub(L.final)}</div></section>`
++`<section id="cheat"><div class="w"><h2>Шпаргалка</h2><label for="q">Все команды на одном экране. Ищи по слову или по делу.</label><br><input class="find" id="q" type="search" placeholder="Например: кап" autocomplete="off"><div id="list" style="margin-top:12px"></div></div></section>`;
+$('#box').innerHTML=CH.map((c,i)=>`<a href="#${c.id}" style="--b:${PAP[(i*2)%5]};--p:${PAT[i%3]};--r:${i%2?'#efe0bd':'#d1a24e'}"><svg viewBox="0 0 64 34" aria-hidden="true"><path d="M30 24C20 4 4 0 3 11s14 16 27 13ZM34 24C44 4 60 0 61 11s-14 16-27 13Z"/><path d="M27 18h10v11H27z"/></svg><span>${c.h}</span></a>`).join('');
+$('#wire').innerHTML=CH.map((c,i)=>`<a href="#${c.id}" style="--c:${COL[i%5]}" title="${c.h}" aria-label="${i+1}. ${c.h}"><b>${i+1}</b></a>`).join('');
+
+/* печать реплики */
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches, NOISE='#%&*+=/\\<>|!?$01', CPS=40, going=new Set();
+const prep=b=>{const t=b.dataset.t;b.innerHTML=`<span class="sr">${t}</span><span aria-hidden="true">${t.split(' ').map(w=>`<span class="wd">${[...w].map(c=>`<i class="${calm?'':'off'}">${c}</i>`).join('')}</span>`).join(' ')}<span class="dot"></span></span>`;b.L=all('i',b);b.n=0;if(calm){b.classList.add('fin');b.done=1}else see.observe(b)};
+const end=b=>{going.delete(b);for(const l of b.L)if(l.className==='off'||l.className==='scr')l.className='';b.classList.add('fin');b.done=1};
+let raf=0,tick=0;const run=now=>{raf=0;for(const b of going){b.t0??=now;const k=Math.floor((now-b.t0)/1000*CPS);if(k>=b.L.length){end(b);continue}
+for(;b.n<k;b.n++)b.L[b.n].className='hit';const s=b.L[k];s.className='scr';if(now-tick>33)s.dataset.s=NOISE[Math.random()*NOISE.length|0]}
+if(now-tick>33)tick=now;if(going.size)raf=requestAnimationFrame(run)};
+const see=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&!e.target.done){see.unobserve(e.target);going.add(e.target);raf||=requestAnimationFrame(run)}},{threshold:.35});
+all('.bub').forEach(prep);
+document.addEventListener('click',e=>{const b=e.target.closest('.bub');if(b&&!b.done&&b.L)end(b);
+const a=e.target.closest('[data-a]');if(a){all('[data-a]').forEach(x=>x.setAttribute('aria-pressed',x===a));$('#ans').innerHTML=bub(L[a.dataset.a])+'<div class="go"><a class="btn" href="#tree">Открыть подарки</a></div>';prep($('#ans .bub'))}});
+
+/* камера: наводка при появлении, таймкод, приближение по тапу */
+const lens=all('.lens'),vis=new Set(),pull=l=>{l.classList.remove('focus');void l.offsetWidth;l.classList.add('focus')};
+const tc=l=>{const s=+l.dataset.s+(calm?0:(performance.now()-(l.t0??=performance.now()))/1000),z=n=>String(n|0).padStart(2,'0');$('.tc',l).textContent=`${z(s/3600)}:${z(s/60%60)}:${z(s%60)}:${z(s%1*25)}`};
+lens.forEach(tc);
+const cam=new IntersectionObserver(es=>{for(const e of es){const l=e.target;if(e.isIntersecting){vis.add(l);if(!l.seen){l.seen=1;const im=$('img',l);im.complete?pull(l):im.addEventListener('load',()=>pull(l),{once:true})}}else vis.delete(l)}},{threshold:.3});
+lens.forEach(l=>{cam.observe(l);l.addEventListener('click',e=>{const r=l.getBoundingClientRect(),on=!l.classList.contains('zoom');
+if(on&&e.detail){const x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;l.style.setProperty('--fx',x+'%');l.style.setProperty('--fy',y+'%');$('img',l).style.transformOrigin=`${x}% ${y}%`}
+l.classList.toggle('zoom',on);$('.zm',l).textContent=on?'W ▫▫▪ T':'W ▪▫▫ T';pull(l)})});
+if(!calm)setInterval(()=>vis.forEach(tc),120);
+
+const list=()=>{const q=$('#q').value.trim().toLowerCase();$('#list').innerHTML=CHEAT.filter(x=>x.join(' ').toLowerCase().includes(q)).map(x=>`<div class="r"><div>${x[2]}<small>${x[0]}</small></div><div>${cmd(x[1])}</div></div>`).join('')||'<p>Такой команды нет. Попробуй другое слово: ставка, кап, скрин.</p>'};
+list();$('#q').addEventListener('input',list);
+document.addEventListener('click',async e=>{const b=e.target.closest('.cmd');if(!b)return;
+let ok=true;try{await navigator.clipboard.writeText(b.dataset.c)}catch{const t=document.createElement('textarea');t.value=b.dataset.c;t.style.cssText='position:fixed;top:0;opacity:0';document.body.append(t);t.select();try{ok=document.execCommand('copy')}catch{ok=false}t.remove()}
+if(!ok){const r=document.createRange();r.selectNodeContents(b.firstChild);getSelection().removeAllRanges();getSelection().addRange(r)}
+$('#live').textContent=ok?'Скопировано':'Не скопировалось, текст выделен';
+if(ok){const s=b.firstChild;s.textContent='Скопировано';b.classList.add('ok');clearTimeout(b.t);b.t=setTimeout(()=>{s.textContent=b.dataset.c;b.classList.remove('ok')},1200)}});
+
+const wire=all('#wire a'),secs=all('main section');let far=-1;
+const mark=()=>{let i=-1;secs.forEach((s,k)=>{if(s.getBoundingClientRect().top<innerHeight*.45)i=k});far=Math.max(far,Math.min(i,8));
+wire.forEach((a,k)=>{a.classList.toggle('lit',k<=far);k===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});
+$('#when').textContent=i<0?'24 дек':i>8?'31 дек':CH[i].p.d};
+addEventListener('scroll',mark,{passive:true});mark();
+}</script></body></html>
